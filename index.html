@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="SIDE-U（サイドユー）は、セルフィール新宿の藤永が個人的にお届けする、小さなお家のような場所。屋根裏ロフトのポピュラー音楽、寝室のほっとスイッチとヒーリング音楽、占い、つぶやき、リビングのミニブログ、庭のセルフラワー。いつも、あなたの横に。" />
+    <link rel="icon" href="data:," />
+    <title>SIDE-U｜いつも、あなたの横に</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #fffaf3;
+        --bg-band: #fff1de;
+        --surface: #ffffff;
+        --ink: #33302e;
+        --ink-soft: #6f675f;
+        --line: #f3e3d3;
+        --coral: #ff6b4a;
+        --coral-deep: #e8502f;
+        --coral-soft: #ffe9e1;
+        --teal: #17a398;
+        --teal-deep: #0f7a72;
+        --teal-soft: #dcf3f0;
+        --sunny: #ffb703;
+        --sunny-deep: #a86e00;
+        --sunny-soft: #fff3d1;
+        --grape: #7c6bd9;
+        --grape-soft: #e9e5fb;
+        --pink: #f2609e;
+        --pink-deep: #d13d83;
+        --pink-soft: #fde4ef;
+        --leaf: #43a06b;
+        --leaf-deep: #2e7d4f;
+        --leaf-soft: #e3f4e9;
+        --shadow: 0 10px 30px rgba(232, 80, 47, 0.10);
+        --roof: #ff7a59;
+        --roof-edge: #e8502f;
+        --chimney: #e07856;
+        --beam: #f6cf9a;
+        --wall-edge: #f3ddc2;
+        --grass: #86cf97;
+        --grass-edge: #55a96c;
+        --tree: #4caf6d;
+        --cloud: #ffffff;
+        --sun: #ffd23e;
+        --sun-ring: rgba(255, 210, 62, 0.22);
+        --pop-shadow: rgba(190, 110, 40, 0.14);
+        --radius: 26px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #221d2b;
+          --bg-band: #2b2338;
+          --surface: #2f283e;
+          --ink: #f5efe8;
+          --ink-soft: #c9bdb4;
+          --line: #463c58;
+          --coral: #ff8266;
+          --coral-deep: #ffa08a;
+          --coral-soft: #4a2f2c;
+          --teal: #3ec6b8;
+          --teal-deep: #3ec6b8;
+          --teal-soft: #1f3d3a;
+          --sunny: #ffc94d;
+          --sunny-deep: #ffc94d;
+          --sunny-soft: #4a3a17;
+          --grape: #a394f0;
+          --grape-soft: #37305a;
+          --pink: #ff8abc;
+          --pink-deep: #ff8abc;
+          --pink-soft: #4d2a3d;
+          --leaf: #5fc98d;
+          --leaf-deep: #5fc98d;
+          --leaf-soft: #1d3527;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+          --roof: #ff8266;
+          --roof-edge: #d14e30;
+          --chimney: #b85a41;
+          --beam: #57432e;
+          --wall-edge: #57496a;
+          --grass: #2c5c3e;
+          --grass-edge: #1e4530;
+          --tree: #3f9e5f;
+          --cloud: #7a719c;
+          --sun: #f7f0dc;
+          --sun-ring: rgba(247, 240, 220, 0.16);
+          --pop-shadow: rgba(0, 0, 0, 0.4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
+        line-height: 2.0;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; height: auto; display: block; }
+      a { color: inherit; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- hero ---------- */
+      .hero {
+        background: var(--bg-band);
+        border-radius: 0 0 44px 44px;
+        padding: 48px 0 64px;
+        overflow: hidden;
+      }
+      .hero-logo {
+        width: min(430px, 86%);
+        height: auto;
+        aspect-ratio: 1291 / 552;
+        margin: 0 auto;
+        border-radius: 30px;
+        box-shadow: var(--shadow);
+      }
+      .hero-tagline {
+        text-align: center;
+        font-size: clamp(1.35rem, 4.6vw, 2rem);
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        margin: 38px 0 16px;
+      }
+      .hero-tagline .accent { color: var(--coral); }
+      .hero-lead {
+        text-align: center;
+        color: var(--ink-soft);
+        font-weight: 500;
+        margin: 0 auto;
+        max-width: 34em;
+        padding: 0 8px;
+      }
+      .hero-duo {
+        width: min(560px, 92%);
+        height: auto;
+        aspect-ratio: 3 / 2;
+        margin: 42px auto 0;
+        border-radius: 30px;
+        box-shadow: var(--shadow);
+      }
+      .bubbles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        max-width: 760px;
+        margin: 38px auto 0;
+        padding: 0 4px;
+      }
+      .bubble {
+        background: var(--surface);
+        border-radius: 22px;
+        padding: 22px 24px;
+        position: relative;
+        box-shadow: var(--shadow);
+      }
+      .bubble::before {
+        content: "";
+        position: absolute;
+        top: -9px;
+        width: 20px; height: 20px;
+        background: var(--surface);
+        transform: rotate(45deg);
+        border-radius: 4px;
+      }
+      .bubble.host::before { left: 56px; }
+      .bubble.assist::before { right: 56px; }
+      .bubble .who {
+        display: flex; align-items: center; gap: 10px;
+        font-weight: 800; margin-bottom: 6px;
+      }
+      .bubble .who img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+      .bubble .role { font-size: 0.78rem; color: var(--ink-soft); font-weight: 700; }
+      .bubble p { margin: 0; font-size: 0.95rem; }
+      .sline { display: block; }
+      .sline + .sline { margin-top: 0.6em; }
+      .bubble.host .who span.name { color: var(--coral-deep); }
+      .bubble.assist .who span.name { color: var(--teal); }
+
+      /* ---------- nav chips ---------- */
+      .chips { background: var(--bg); padding: 22px 0 8px; }
+      .chips-inner { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 8px 18px; min-height: 40px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 2px solid var(--line);
+        font-weight: 800; font-size: 0.92rem;
+        text-decoration: none;
+      }
+      .chip:hover { border-color: var(--coral); color: var(--coral-deep); }
+
+      /* ---------- sections / floors ---------- */
+      section { padding: 100px 0 16px; }
+      .sec-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+      .sec-badge {
+        flex: none;
+        width: 56px; height: 56px;
+        border-radius: 18px;
+        display: grid; place-items: center;
+      }
+      .sec-badge svg { width: 29px; height: 29px; }
+      .floor-no {
+        flex: none;
+        min-width: 64px; height: 64px;
+        padding: 0 12px;
+        border-radius: 20px;
+        display: grid; place-items: center;
+        font-weight: 900; font-size: 1.3rem; letter-spacing: 0.04em;
+      }
+      .sec-head h2 { font-size: clamp(1.4rem, 4.4vw, 1.85rem); font-weight: 900; margin: 0; letter-spacing: 0.03em; }
+      .sec-sub { color: var(--ink-soft); font-weight: 500; margin: 0 0 42px; }
+
+      .room-block {
+        background: var(--surface);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 46px 46px;
+        margin-bottom: 36px;
+      }
+      .room-block:last-child { margin-bottom: 0; }
+      .room-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+      .room-head .icon {
+        flex: none; width: 54px; height: 54px; border-radius: 18px;
+        display: grid; place-items: center;
+      }
+      .room-head .icon svg { width: 28px; height: 28px; }
+      .room-head h3 { margin: 0; font-size: 1.22rem; font-weight: 900; }
+      .room-head .where { font-size: 0.78rem; font-weight: 800; color: var(--ink-soft); display: block; }
+      .room-block > p { margin: 0 0 26px; }
+      .go-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        margin-top: 32px;
+        padding: 12px 28px; min-height: 50px;
+        border-radius: 999px;
+        color: #fff; font-weight: 900; font-size: 0.98rem;
+        text-decoration: none;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      }
+      .go-btn:active { transform: scale(0.97); }
+      .gb-coral { background: var(--coral); }
+      .gb-teal { background: var(--teal); }
+      .gb-grape { background: var(--grape); }
+      .gb-pink { background: var(--pink); }
+      .gb-leaf { background: var(--leaf); }
+      .gb-sunny { background: var(--sunny); color: #4d3600; }
+      @media (prefers-color-scheme: dark) { .gb-sunny { color: #33270e; } }
+
+      .ic-coral { background: var(--coral-soft); color: var(--coral-deep); }
+      .ic-teal { background: var(--teal-soft); color: var(--teal-deep); }
+      .ic-sunny { background: var(--sunny-soft); color: var(--sunny-deep); }
+      .ic-grape { background: var(--grape-soft); color: var(--grape); }
+      .ic-pink { background: var(--pink-soft); color: var(--pink-deep); }
+      .ic-leaf { background: var(--leaf-soft); color: var(--leaf-deep); }
+
+      /* ---------- house map ---------- */
+      .house { max-width: 680px; margin: 14px auto 0; position: relative; }
+      .h-sky { position: relative; height: 62px; }
+      .h-sun {
+        position: absolute; left: 5%; top: 0;
+        width: 48px; height: 48px; border-radius: 50%;
+        background: var(--sun);
+        box-shadow: 0 0 0 9px var(--sun-ring);
+      }
+      .h-cloud {
+        position: absolute;
+        width: 86px; height: 26px;
+        border-radius: 999px;
+        background: var(--cloud);
+        opacity: 0.95;
+        animation: drift 7s ease-in-out infinite alternate;
+      }
+      .h-cloud::before {
+        content: ""; position: absolute;
+        width: 38px; height: 38px; border-radius: 50%;
+        background: var(--cloud);
+        left: 16px; top: -18px;
+      }
+      .h-cloud.cl1 { right: 6%; top: 22px; }
+      .h-cloud.cl2 { left: 24%; top: 34px; width: 62px; height: 20px; opacity: 0.75; animation-duration: 9s; }
+      .h-cloud.cl2::before { width: 28px; height: 28px; left: 12px; top: -13px; }
+      .h-cloud.cl3 { right: 30%; top: 4px; width: 52px; height: 17px; opacity: 0.6; animation-duration: 11s; }
+      .h-cloud.cl3::before { width: 24px; height: 24px; left: 10px; top: -11px; }
+      @keyframes drift { from { transform: translateX(-6px); } to { transform: translateX(9px); } }
+      .h-roof2 {
+        display: block; position: relative;
+        height: 172px; margin: 0 6px;
+        text-decoration: none;
+      }
+      .h-chimney {
+        position: absolute; z-index: 0;
+        right: 15%; top: 4px;
+        width: 36px; height: 122px;
+        background: var(--chimney);
+        border-radius: 7px 7px 0 0;
+      }
+      .h-chimney::before {
+        content: ""; position: absolute;
+        top: -9px; left: -6px; right: -6px; height: 13px;
+        background: var(--roof-edge);
+        border-radius: 7px;
+      }
+      .puff {
+        position: absolute; display: block;
+        border-radius: 50%;
+        background: var(--cloud);
+        animation: puffup 2.8s ease-in-out infinite alternate;
+      }
+      .puff.p1 { width: 15px; height: 15px; left: 3px; top: -24px; opacity: 0.7; }
+      .puff.p2 { width: 21px; height: 21px; left: 13px; top: -42px; opacity: 0.9; animation-delay: 0.9s; }
+      @keyframes puffup { from { transform: translateY(3px); } to { transform: translateY(-3px); } }
+      .roof-back, .roof-front {
+        position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+        clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+      }
+      .roof-back { z-index: 1; background: var(--roof-edge); transform: translateY(9px); }
+      .roof-front {
+        z-index: 2;
+        background: repeating-linear-gradient(180deg, var(--roof) 0 17px, rgba(0, 0, 0, 0.055) 17px 19px);
+      }
+      .h-dormer {
+        position: absolute; z-index: 3;
+        left: 50%; top: 31%;
+        width: 42px; height: 42px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: var(--teal-soft);
+        border: 5px solid var(--surface);
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+      }
+      .h-dormer::before, .h-dormer::after {
+        content: ""; position: absolute; background: var(--surface);
+      }
+      .h-dormer::before { left: 50%; top: 0; bottom: 0; width: 4px; transform: translateX(-50%); }
+      .h-dormer::after { top: 50%; left: 0; right: 0; height: 4px; transform: translateY(-50%); }
+      .spark {
+        position: absolute; z-index: 3;
+        background: #ffffff;
+        clip-path: polygon(50% 0%, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0% 50%, 37% 37%);
+        animation: twinkle 2.4s ease-in-out infinite alternate;
+      }
+      .spark.s1 { left: 29%; top: 52%; width: 17px; height: 17px; }
+      .spark.s2 { right: 27%; top: 56%; width: 12px; height: 12px; animation-delay: 0.7s; }
+      @keyframes twinkle { from { transform: scale(0.75); opacity: 0.55; } to { transform: scale(1.1); opacity: 1; } }
+      .attic-card {
+        position: absolute; z-index: 4;
+        left: 50%; bottom: 16px;
+        transform: translateX(-50%);
+        max-width: 82%;
+        background: var(--surface);
+        border: 3px solid var(--roof-edge);
+        border-radius: 20px;
+        padding: 8px 30px 11px;
+        text-align: center;
+        box-shadow: 0 6px 0 rgba(0, 0, 0, 0.10);
+      }
+      .attic-card .h-tag { display: block; font-size: 0.8rem; font-weight: 900; letter-spacing: 0.14em; color: var(--sunny-deep); white-space: nowrap; }
+      .attic-card .h-name { display: block; font-size: 1.28rem; font-weight: 900; margin-top: 1px; white-space: nowrap; }
+      .h-walls {
+        margin: 0 14px;
+        border: 4px solid var(--wall-edge);
+        border-top: none;
+        border-radius: 0 0 24px 24px;
+        overflow: hidden;
+        background: var(--surface);
+        box-shadow: 10px 12px 0 var(--pop-shadow);
+      }
+      .h-floor { display: grid; grid-template-columns: 1fr 1fr; }
+      .h-floor + .h-floor { border-top: 10px solid var(--beam); }
+      .h-room {
+        display: block;
+        text-decoration: none;
+        text-align: center;
+        padding: 32px 14px 28px;
+      }
+      .h-room + .h-room { border-left: 3px solid var(--line); }
+      .h-room.wide { grid-column: 1 / -1; }
+      .h-room .h-tag { display: block; font-size: 0.76rem; font-weight: 900; letter-spacing: 0.1em; color: var(--ink-soft); }
+      .h-room .h-name { display: block; font-size: 1.12rem; font-weight: 900; margin-top: 3px; line-height: 1.5; }
+      .h-room .h-sub { display: block; font-size: 0.92rem; font-weight: 800; margin-top: 1px; }
+      .h-room.c-teal { background: var(--teal-soft); }
+      .h-room.c-teal .h-sub { color: var(--teal-deep); }
+      .h-room.c-coral { background: var(--coral-soft); }
+      .h-room.c-coral .h-sub { color: var(--coral-deep); }
+      .h-room.c-grape { background: var(--grape-soft); }
+      .h-room.c-grape .h-sub { color: var(--grape); }
+      .h-room.c-pink { background: var(--pink-soft); }
+      .h-room.c-pink .h-sub { color: var(--pink-deep); }
+      .h-room.c-living { background: var(--bg-band); }
+      .h-room.c-living .h-sub { color: var(--coral-deep); }
+      a.h-room:hover, a.h-garden2:hover { filter: brightness(1.04); }
+      a.h-roof2:hover .roof-front { filter: brightness(1.05); }
+      .h-ground {
+        position: relative;
+        margin-top: 18px;
+        background: var(--grass);
+        border-radius: 26px;
+        padding: 36px 18px 24px;
+        box-shadow: 0 10px 0 var(--grass-edge);
+      }
+      .h-tree {
+        position: absolute; z-index: 2;
+        border-radius: 50% 50% 48% 52% / 62% 62% 38% 38%;
+        background: var(--tree);
+        box-shadow: inset -8px -9px 0 rgba(0, 0, 0, 0.09);
+      }
+      .h-tree::after {
+        content: ""; position: absolute;
+        left: 50%; bottom: -13px;
+        transform: translateX(-50%);
+        width: 11px; height: 17px;
+        background: #a9743f;
+        border-radius: 3px;
+      }
+      .h-tree.t1 { left: 16px; top: -28px; width: 58px; height: 53px; }
+      .h-tree.t2 { right: 16px; top: -20px; width: 46px; height: 42px; }
+      .h-flower {
+        position: absolute; z-index: 1;
+        width: 11px; height: 11px; border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.9);
+      }
+      .h-flower.f1 { left: 10%; bottom: 15px; background: var(--pink); }
+      .h-flower.f2 { left: 21%; top: 13px; background: var(--sunny); }
+      .h-flower.f3 { right: 11%; bottom: 19px; background: #ffffff; }
+      .h-flower.f4 { right: 23%; top: 11px; background: var(--coral); }
+      .h-garden2 {
+        position: relative; z-index: 1;
+        display: flex; align-items: center; justify-content: center; gap: 14px;
+        max-width: 440px; margin: 0 auto;
+        background: var(--surface);
+        border-radius: 22px;
+        padding: 18px 20px;
+        text-decoration: none;
+        text-align: center;
+        box-shadow: 0 6px 0 rgba(0, 0, 0, 0.10);
+      }
+      .h-garden2 .h-tag { display: block; font-size: 0.76rem; font-weight: 900; letter-spacing: 0.1em; color: var(--leaf-deep); }
+      .h-garden2 .h-name { display: block; font-size: 1.12rem; font-weight: 900; margin-top: 2px; line-height: 1.5; }
+      .h-garden2 .h-sub { font-weight: 800; color: var(--leaf-deep); }
+      .h-garden2 svg { width: 30px; height: 30px; flex: none; color: var(--leaf-deep); }
+      .house-note { text-align: center; color: var(--ink-soft); font-weight: 500; font-size: 0.92rem; margin: 30px 0 0; }
+
+      /* ---------- roots (living room) ---------- */
+      .roots {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 36px;
+      }
+      .root {
+        border-radius: 20px;
+        padding: 18px 10px 15px;
+        text-align: center;
+        font-weight: 900;
+        font-size: 1.02rem;
+      }
+      .root small { display: block; font-weight: 700; font-size: 0.76rem; color: var(--ink-soft); margin-top: 3px; }
+      .root.r1 { background: var(--coral-soft); }
+      .root.r2 { background: var(--sunny-soft); }
+      .root.r3 { background: var(--teal-soft); }
+      .root.r4 { background: var(--grape-soft); }
+
+      /* ---------- hitokoto ---------- */
+      .hitokoto {
+        background: var(--surface);
+        border: 2px dashed var(--sunny);
+        border-radius: var(--radius);
+        padding: 34px 36px;
+        display: flex; gap: 20px; align-items: center;
+      }
+      .hitokoto img { width: 74px; height: 74px; border-radius: 50%; object-fit: cover; flex: none; }
+      .hitokoto .label { font-weight: 900; color: var(--coral-deep); font-size: 0.85rem; letter-spacing: 0.06em; }
+      .hitokoto .word { font-size: 1.12rem; font-weight: 800; margin: 4px 0 12px; min-height: 2.2em; }
+      .btn {
+        appearance: none; border: none; cursor: pointer;
+        font-family: inherit; font-weight: 900;
+        background: var(--coral); color: #fff;
+        border-radius: 999px; padding: 10px 22px; min-height: 44px;
+        font-size: 0.95rem;
+        box-shadow: 0 6px 16px rgba(232, 80, 47, 0.28);
+      }
+      .btn:active { transform: scale(0.97); }
+
+      /* ---------- tsubuyaki ---------- */
+      .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 30px; }
+      .filter-btn {
+        appearance: none; cursor: pointer; font-family: inherit;
+        border: 2px solid var(--line); background: var(--surface);
+        border-radius: 999px; padding: 7px 18px; min-height: 40px;
+        font-weight: 800; font-size: 0.9rem; color: var(--ink);
+      }
+      .filter-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .feed { display: grid; gap: 24px; }
+      .post {
+        background: var(--surface);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 28px 30px;
+        display: grid;
+        grid-template-columns: 54px minmax(0, 1fr);
+        column-gap: 16px;
+      }
+      .post[hidden] { display: none; }
+      .post img.avatar { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
+      .post > div { display: contents; }
+      .post .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 54px; }
+      .post .pname { font-weight: 900; }
+      .post.host .pname { color: var(--coral-deep); }
+      .post.assist .pname { color: var(--teal); }
+      .post .prole { font-size: 0.75rem; font-weight: 700; color: var(--ink-soft); }
+      .post time { font-size: 0.78rem; color: var(--ink-soft); font-weight: 700; margin-left: auto; }
+      .post p { margin: 18px 0 20px; line-height: 2.05; grid-column: 1 / -1; }
+      .like-row { display: flex; align-items: center; gap: 8px; grid-column: 1 / -1; }
+      .like-btn {
+        appearance: none; cursor: pointer; font-family: inherit;
+        display: inline-flex; align-items: center; gap: 6px;
+        background: var(--coral-soft); color: var(--coral-deep);
+        border: none; border-radius: 999px;
+        padding: 6px 14px; min-height: 36px;
+        font-weight: 800; font-size: 0.85rem;
+      }
+      .like-btn svg { width: 16px; height: 16px; fill: currentColor; }
+      .like-btn.liked { background: var(--coral); color: #fff; }
+      .tag {
+        font-size: 0.74rem; font-weight: 800;
+        background: var(--sunny-soft); color: #8a6100;
+        border-radius: 999px; padding: 3px 10px;
+      }
+      @media (prefers-color-scheme: dark) { .tag { color: var(--sunny); } }
+
+      /* ---------- picks (music) ---------- */
+      .pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 34px; }
+      .pick {
+        border-radius: 22px;
+        padding: 28px 28px;
+        text-decoration: none;
+        display: flex; flex-direction: column; gap: 8px;
+      }
+      .pick h4 { margin: 0; font-size: 1.1rem; font-weight: 900; }
+      .pick p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); font-weight: 500; flex: 1; }
+      .pick .go { font-weight: 900; font-size: 0.88rem; }
+      .pick .kind { font-size: 0.74rem; font-weight: 900; letter-spacing: 0.08em; opacity: 0.75; }
+      .pick-top { display: flex; align-items: center; gap: 14px; }
+      .pick-top img.thumb {
+        width: 58px; height: 58px; flex: none;
+        border-radius: 14px; object-fit: cover;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      }
+      .pick-top h4 { margin-top: 2px; }
+      .room-thumb { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; flex: none; }
+      .garden-card .icon { overflow: hidden; }
+      .garden-card .icon img { width: 100%; height: 100%; object-fit: cover; }
+      .pick.p1 { background: var(--coral-soft); }
+      .pick.p1 .go { color: var(--coral-deep); }
+      .pick.p2 { background: var(--sunny-soft); }
+      .pick.p2 .go { color: var(--sunny-deep); }
+      .pick.p3 { background: var(--grape-soft); }
+      .pick.p3 .go { color: var(--grape); }
+      .group-names { font-weight: 800; }
+      .group-names span { white-space: nowrap; }
+
+      /* ---------- blog ---------- */
+      .blog-card {
+        background: var(--surface);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 46px 46px;
+      }
+      .blog-card .from { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+      .blog-card .from img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+      .blog-card h3 { margin: 0 0 20px; font-size: 1.25rem; font-weight: 900; }
+      .blog-card p { margin: 0 0 26px; }
+      .blog-card p:last-child { margin-bottom: 0; }
+      .blog-card .sign { text-align: right; font-weight: 800; color: var(--ink-soft); }
+
+      /* ---------- garden ---------- */
+      .garden-card {
+        background: var(--leaf-soft);
+        border-radius: 32px;
+        padding: 52px 46px;
+        text-align: center;
+      }
+      .garden-card .icon {
+        width: 64px; height: 64px; border-radius: 22px;
+        background: var(--surface);
+        display: grid; place-items: center;
+        margin: 0 auto 16px;
+        color: var(--leaf-deep);
+      }
+      .garden-card .icon svg { width: 34px; height: 34px; }
+      .garden-card h3 { margin: 0 0 12px; font-size: 1.3rem; font-weight: 900; }
+      .garden-card p { margin: 0 auto 6px; max-width: 32em; }
+      .garden-card .go-btn { margin-top: 22px; }
+
+      /* ---------- footer ---------- */
+      footer { padding: 100px 0 40px; text-align: center; }
+      footer .foot-logo { width: 190px; height: auto; aspect-ratio: 1291 / 552; margin: 0 auto 16px; border-radius: 20px; }
+      footer .bye { font-weight: 800; }
+      footer .small { color: var(--ink-soft); font-size: 0.85rem; font-weight: 500; }
+      footer .salon-link {
+        display: inline-block; margin-top: 16px;
+        font-weight: 900; color: var(--coral-deep);
+        text-decoration: none;
+        border-bottom: 3px solid var(--coral-soft);
+        padding: 6px 4px; min-height: 36px;
+      }
+
+      @media (max-width: 720px) {
+        .bubbles { grid-template-columns: 1fr; }
+        .roots { grid-template-columns: repeat(2, 1fr); }
+        .pick-grid { grid-template-columns: 1fr; }
+        .hitokoto { flex-direction: column; text-align: center; }
+        .hitokoto .word { min-height: 0; }
+        section { padding-top: 72px; }
+        .room-block, .blog-card { padding: 34px 24px; }
+        .garden-card { padding: 40px 24px; }
+        .h-roof2 { height: 146px; margin: 0 2px; }
+        .attic-card { padding: 7px 18px 9px; }
+        .attic-card .h-name { font-size: 1.05rem; }
+        .h-dormer { width: 36px; height: 36px; }
+        .h-walls { margin: 0 8px; }
+        .h-tree.t1 { width: 46px; height: 42px; top: -24px; }
+        .h-tree.t2 { width: 38px; height: 35px; top: -18px; }
+        .post { padding: 22px 20px; }
+        .h-room { padding: 24px 8px 20px; }
+        .h-room .h-name { font-size: 0.98rem; }
+        .h-room .h-sub { font-size: 0.85rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .h-cloud, .puff, .spark { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ======= HERO ======= -->
+    <header class="hero">
+      <div class="wrap">
+        <img class="hero-logo" src="logo.png" alt="SIDE-U のロゴ" width="1291" height="552" />
+        <h1 class="hero-tagline">いつも、<span class="accent">あなたの横に</span>。</h1>
+        <p class="hero-lead">
+          ここは、セルフィール新宿の藤永が「サロンとして」ではなく、<br />
+          ひとりの人としてお届けする、小さなお家のような場所です。
+        </p>
+        <p class="hero-lead" style="margin-top: 12px;">
+          占い、音楽、短いつぶやき、個人的な感想まで。<br />
+          施術の時間を飛び出して、あなたの日常の横にそっと置いておくものです。
+        </p>
+        <img class="hero-duo" src="duo.webp" alt="手を振るミニふじくんと、むせちゃん" width="1920" height="1280" />
+        <div class="bubbles">
+          <div class="bubble host">
+            <div class="who">
+              <img src="fujikun.jpg" alt="" width="84" height="84" />
+              <div><span class="name">ミニふじくん</span><br /><span class="role">コンシェルジュ／この家の仕切り役</span></div>
+            </div>
+            <p><span class="sline">ようこそ、SIDE-Uへ！</span><span class="sline">この家はぼくが仕切ります。</span><span class="sline">ゆるっと、でも心をこめて。</span><span class="sline">気軽に寄っていってね。</span></p>
+          </div>
+          <div class="bubble assist">
+            <div class="who">
+              <img src="musechan.jpg" alt="" width="84" height="84" />
+              <div><span class="name">むせちゃん</span><br /><span class="role">アシスタント</span></div>
+            </div>
+            <p><span class="sline">アシストはまかせて。</span><span class="sline">2階のお部屋で、つぶやきを更新しています。</span><span class="sline">新しいお知らせも、わかりやすくお届けしますね。</span></p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- ======= HOUSE MAP ======= -->
+      <section id="house">
+        <div class="sec-head">
+          <div class="sec-badge ic-coral" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+          </div>
+          <h2>SIDE-Uの家</h2>
+        </div>
+        <p class="sec-sub">SIDE-Uは、ひとつの「家」の形をしています。気になるお部屋をタップすると、その場所へご案内します。</p>
+
+        <div class="house">
+          <div class="h-sky" aria-hidden="true">
+            <span class="h-sun"></span>
+            <span class="h-cloud cl1"></span>
+            <span class="h-cloud cl2"></span>
+            <span class="h-cloud cl3"></span>
+          </div>
+          <a class="h-roof2" href="#loft" aria-label="屋根裏ロフト：ポピュラー音楽のお部屋へ">
+            <span class="h-chimney" aria-hidden="true"><i class="puff p1"></i><i class="puff p2"></i></span>
+            <span class="roof-back" aria-hidden="true"></span>
+            <span class="roof-front" aria-hidden="true"></span>
+            <span class="h-dormer" aria-hidden="true"></span>
+            <span class="spark s1" aria-hidden="true"></span>
+            <span class="spark s2" aria-hidden="true"></span>
+            <span class="attic-card">
+              <span class="h-tag">屋根裏ロフト</span>
+              <span class="h-name">ポピュラー音楽</span>
+            </span>
+          </a>
+          <div class="h-walls">
+            <div class="h-floor">
+              <a class="h-room c-teal" href="#floor3">
+                <span class="h-tag">3F 寝室1</span>
+                <span class="h-name">ほっとスイッチ</span>
+              </a>
+              <a class="h-room c-coral" href="#floor3">
+                <span class="h-tag">3F 寝室2</span>
+                <span class="h-name">ヒーリング音楽</span>
+              </a>
+            </div>
+            <div class="h-floor">
+              <a class="h-room c-grape" href="#floor2">
+                <span class="h-tag">2F</span>
+                <span class="h-name">ミニふじくんの部屋</span>
+                <span class="h-sub">占い</span>
+              </a>
+              <a class="h-room c-pink" href="#floor2">
+                <span class="h-tag">2F</span>
+                <span class="h-name">むせちゃんの部屋</span>
+                <span class="h-sub">つぶやき</span>
+              </a>
+            </div>
+            <div class="h-floor">
+              <a class="h-room c-living wide" href="#floor1">
+                <span class="h-tag">1F</span>
+                <span class="h-name">リビングルーム</span>
+                <span class="h-sub">ミニブログ</span>
+              </a>
+            </div>
+          </div>
+          <div class="h-ground">
+            <span class="h-tree t1" aria-hidden="true"></span>
+            <span class="h-tree t2" aria-hidden="true"></span>
+            <span class="h-flower f1" aria-hidden="true"></span>
+            <span class="h-flower f2" aria-hidden="true"></span>
+            <span class="h-flower f3" aria-hidden="true"></span>
+            <span class="h-flower f4" aria-hidden="true"></span>
+            <a class="h-garden2" href="#garden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15c-4 0-7-2.8-7-7 4 0 7 2.8 7 7z"/><path d="M12 11c0-4 2.8-7 7-7 0 4.2-3 7-7 7z"/><circle cx="12" cy="8" r="2.4" fill="currentColor" stroke="none"/></svg>
+            <span>
+              <span class="h-tag">庭</span>
+              <span class="h-name">ガーデン <span class="h-sub">― セルフラワー</span></span>
+            </span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15c-4 0-7-2.8-7-7 4 0 7 2.8 7 7z"/><path d="M12 11c0-4 2.8-7 7-7 0 4.2-3 7-7 7z"/><circle cx="12" cy="8" r="2.4" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </div>
+        </div>
+        <p class="house-note">この下に、各お部屋のくわしい案内が続いています。<br />上から順に、のぞいていってください。</p>
+      </section>
+
+      <!-- ======= LOFT: POPULAR MUSIC ======= -->
+      <section id="loft">
+        <div class="sec-head">
+          <div class="floor-no ic-sunny" aria-hidden="true">ロフト</div>
+          <h2>屋根裏ロフト</h2>
+        </div>
+        <p class="sec-sub">家いちばん上の、秘密基地みたいな場所。藤永の趣味の音楽がしまってあります。</p>
+
+        <div class="room-block">
+          <div class="room-head">
+            <div class="icon ic-sunny" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.85"/><path d="M15.5 4.15a3.5 3.5 0 0 1 0 6.7"/></svg>
+            </div>
+            <h3><span class="where">屋根裏ロフト</span>ポピュラー音楽</h3>
+          </div>
+          <p>
+            ここは、藤永の完全な趣味のお部屋です。
+          </p>
+          <p>
+            AIで作った架空アーティストたち ―
+            <span class="group-names"><span>SF STELLAR MIRAGE</span>、<span>JACK the earth</span>、<span>PRISPOP</span>、<span>Nostalfee</span></span> ―
+            の楽曲を集めました。
+          </p>
+          <p>
+            施術のBGMとは違う、聴いて楽しいほうの音楽です。<br />
+            階段をのぼるつもりで、気軽にのぞいてみてください。
+          </p>
+
+          <div class="pick-grid">
+            <a class="pick p1" href="https://selfeelshinjuku.github.io/selfeel-pops/" target="_blank" rel="noopener">
+              <span class="pick-top">
+                <img class="thumb" src="jacket-showcase.jpg" alt="THE GRAND SHOWCASE のジャケット" width="116" height="116" />
+                <span><span class="kind">ショーケースアルバム ／ 全30曲</span><h4>THE GRAND SHOWCASE</h4></span>
+              </span>
+              <p><span class="sline">4組のアーティストが勢ぞろいした、ショーケースアルバム。</span><span class="sline">各グループの代表曲がぎゅっと詰まっています。</span><span class="sline">まずはここから聴くのがおすすめです。</span></p>
+              <span class="go">聴いてみる →</span>
+            </a>
+            <a class="pick p2" href="https://selfeelshinjuku.github.io/selfeel-pops/" target="_blank" rel="noopener">
+              <span class="pick-top">
+                <img class="thumb" src="jacket-christmas.jpg" alt="Christmas Magic のジャケット" width="116" height="116" />
+                <span><span class="kind">アルバム ／ 全10曲</span><h4>Christmas Magic</h4></span>
+              </span>
+              <p><span class="sline">SF STELLAR MIRAGEのクリスマスアルバム。</span><span class="sline">キラキラしたシンセとコーラスで、お部屋が一気にクリスマスの空気になります。</span><span class="sline">今の季節の筆頭おすすめです。</span></p>
+              <span class="go">聴いてみる →</span>
+            </a>
+          </div>
+
+          <a class="go-btn gb-sunny" href="https://selfeelshinjuku.github.io/selfeel-pops/" target="_blank" rel="noopener">ポピュラー音楽のお部屋へ →</a>
+        </div>
+      </section>
+
+      <!-- ======= 3F: BEDROOMS ======= -->
+      <section id="floor3">
+        <div class="sec-head">
+          <div class="floor-no ic-teal" aria-hidden="true">3F</div>
+          <h2>寝室フロア</h2>
+        </div>
+        <p class="sec-sub">1日の終わりに向かう場所。静かで、やさしい時間が流れています。</p>
+
+        <div class="room-block">
+          <div class="room-head">
+            <img class="room-thumb" src="fujikun-pajama.jpg" alt="パジャマ姿のミニふじくん" width="108" height="108" />
+            <h3><span class="where">3F 寝室1</span>おやすみ前の ほっとスイッチ</h3>
+          </div>
+          <p>
+            眠る前の気持ちを、ゆるめるための小さなページです。
+          </p>
+          <p>
+            1日の終わりに、心のスイッチを「おやすみ」側へ。<br />
+            切り替えるお手伝いをします。
+          </p>
+          <a class="go-btn gb-teal" href="https://selfeelshinjuku.github.io/hot-switch/" target="_blank" rel="noopener">ほっとスイッチのお部屋へ →</a>
+        </div>
+
+        <div class="room-block">
+          <div class="room-head">
+            <div class="icon ic-coral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <h3><span class="where">3F 寝室2</span>ヒーリング音楽 ― selfeel music</h3>
+          </div>
+          <p>
+            自然音とヒーリング音楽のお部屋です。
+          </p>
+          <p>
+            波の音、小川のせせらぎ、クリスタルボウルの響きなど、<br />
+            サロンの空気を、ご自宅でもどうぞ。
+          </p>
+
+          <div class="pick-grid">
+            <a class="pick p3" href="https://selfeelshinjuku.github.io/selfeel-music/" target="_blank" rel="noopener">
+              <span class="pick-top">
+                <img class="thumb" src="jacket-healing.jpg" alt="HEALING &amp; NATURE SOUNDS のジャケット" width="116" height="116" />
+                <span><span class="kind">アルバム ／ 全25曲</span><h4>HEALING &amp; NATURE SOUNDS</h4></span>
+              </span>
+              <p><span class="sline">自然音とヒーリング音楽を集めたアルバム。</span><span class="sline">波の音や小川のせせらぎ、鳥の声まで入っています。</span><span class="sline">サロンの空気を、そのままご自宅へ。</span></p>
+              <span class="go">聴いてみる →</span>
+            </a>
+            <a class="pick p3" href="https://selfeelshinjuku.github.io/selfeel-music/" target="_blank" rel="noopener">
+              <span class="pick-top">
+                <img class="thumb" src="jacket-velvet.jpg" alt="VELVET ECHOES のジャケット" width="116" height="116" />
+                <span><span class="kind">ミニアルバム ／ 全9曲</span><h4>VELVET ECHOES</h4></span>
+              </span>
+              <p><span class="sline">甘くロマンティックな、大人の癒し時間。</span><span class="sline">全9曲フルで聴けます。</span><span class="sline">おやすみ前に小さな音量で流すのが、むせちゃんのお気に入りです。</span></p>
+              <span class="go">聴いてみる →</span>
+            </a>
+          </div>
+
+          <a class="go-btn gb-coral" href="https://selfeelshinjuku.github.io/selfeel-music/" target="_blank" rel="noopener">ヒーリング音楽のお部屋へ →</a>
+        </div>
+      </section>
+
+      <!-- ======= 2F: FUJIKUN & MUSECHAN ======= -->
+      <section id="floor2">
+        <div class="sec-head">
+          <div class="floor-no ic-grape" aria-hidden="true">2F</div>
+          <h2>ふたりのお部屋</h2>
+        </div>
+        <p class="sec-sub">この家に住んでいる、ミニふじくんと むせちゃんのフロアです。</p>
+
+        <div class="room-block">
+          <div class="room-head">
+            <img class="room-thumb" src="fujikun-fortune.jpg" alt="占い師の衣装のミニふじくん" width="108" height="108" />
+            <h3><span class="where">2F ／ ミニふじくん（コンシェルジュ）の部屋</span>占いコンシェルジュ</h3>
+          </div>
+          <p>
+            ミニふじくんは、占いもできるコンシェルジュです。
+          </p>
+          <p>
+            頑張りすぎた日に、自分を見つめて、労わるきっかけをどうぞ。<br />
+            怖いことは言いません。断定もしない、寄り添う占いです。
+          </p>
+          <a class="go-btn gb-grape" href="https://selfeelshinjuku.github.io/uranai-10/index.html/" target="_blank" rel="noopener">占いのお部屋へ →</a>
+        </div>
+
+        <div class="hitokoto" style="margin-bottom: 36px;">
+          <img src="fujikun.jpg" alt="ミニふじくん" width="148" height="148" />
+          <div>
+            <div class="label">ミニふじくんの、今日の応援ひとこと</div>
+            <p class="word" id="hitokotoWord">ボタンを押すと、今日のひとことが出るよ。</p>
+            <button class="btn" id="hitokotoBtn" type="button">ひとことを もらう</button>
+          </div>
+        </div>
+
+        <div class="room-block">
+          <div class="room-head">
+            <img src="musechan.jpg" alt="" width="108" height="108" style="width:54px; height:54px; border-radius:50%; object-fit:cover; flex:none;" />
+            <h3><span class="where">2F ／ むせちゃん（アシスタント）の部屋</span>つぶやき</h3>
+          </div>
+          <p>
+            ミニふじくんと、むせちゃんの短いおしゃべり。<br />
+            新しい順に並んでいます。
+          </p>
+
+          <div class="filter-row" role="group" aria-label="つぶやきの絞り込み" style="margin-top: 22px;">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">ぜんぶ</button>
+            <button class="filter-btn" type="button" data-filter="host" aria-pressed="false">ミニふじくん</button>
+            <button class="filter-btn" type="button" data-filter="assist" aria-pressed="false">むせちゃん</button>
+          </div>
+
+          <div class="feed" id="feed">
+            <article class="post host" data-who="host">
+              <img class="avatar" src="fujikun.jpg" alt="" width="108" height="108" />
+              <div>
+                <div class="meta"><span class="pname">ミニふじくん</span><span class="prole">コンシェルジュ</span><time datetime="2026-12-09">12月9日</time></div>
+                <p><span class="sline">SIDE-U、オープンしました！</span><span class="sline">ここはサロンの外側にある、ぼくたちの小さな基地みたいな場所。</span><span class="sline">占いも音楽もブログも、ぜんぶここから案内するよ。</span><span class="sline">まずは気軽に、のぞいていってね。</span></p>
+                <div class="like-row">
+                  <button class="like-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg><span class="count">0</span></button>
+                  <span class="tag">お知らせ</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="post assist" data-who="assist">
+              <img class="avatar" src="musechan.jpg" alt="" width="108" height="108" />
+              <div>
+                <div class="meta"><span class="pname">むせちゃん</span><span class="prole">アシスタント</span><time datetime="2026-12-09">12月9日</time></div>
+                <p><span class="sline">アシスタントの、むせちゃんです。</span><span class="sline">ミニふじくんが張り切りすぎたら、そっとブレーキをかけるのも私の役目。</span><span class="sline">新作の案内や小さな発見を、こまめにお届けしますね。</span></p>
+                <div class="like-row">
+                  <button class="like-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg><span class="count">0</span></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="post host" data-who="host">
+              <img class="avatar" src="fujikun.jpg" alt="" width="108" height="108" />
+              <div>
+                <div class="meta"><span class="pname">ミニふじくん</span><span class="prole">コンシェルジュ</span><time datetime="2026-12-08">12月8日</time></div>
+                <p><span class="sline">4組のアーティストが集まったミニアルバム『SELFEEL TRI-FORCE VIBES』、全9曲で27分16秒。</span><span class="sline">ワークアウト1セット分にちょうどの長さだよ。</span><span class="sline">最後の曲はテンポがゆるやかになって、呼吸を整えながら終われる流れ。</span><span class="sline">頑張る時間の横に置いてね。</span></p>
+                <div class="like-row">
+                  <button class="like-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg><span class="count">0</span></button>
+                  <span class="tag">音楽</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="post assist" data-who="assist">
+              <img class="avatar" src="musechan.jpg" alt="" width="108" height="108" />
+              <div>
+                <div class="meta"><span class="pname">むせちゃん</span><span class="prole">アシスタント</span><time datetime="2026-12-07">12月7日</time></div>
+                <p><span class="sline">おやすみ前に、VELVET ECHOESを小さな音量で流すのが最近のお気に入りです。</span><span class="sline">甘くてロマンティックな、大人の癒し時間。</span><span class="sline">3階の寝室に案内を置いたので、眠る前の1曲にどうぞ。</span></p>
+                <div class="like-row">
+                  <button class="like-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg><span class="count">0</span></button>
+                  <span class="tag">音楽</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="post host" data-who="host">
+              <img class="avatar" src="fujikun.jpg" alt="" width="108" height="108" />
+              <div>
+                <div class="meta"><span class="pname">ミニふじくん</span><span class="prole">コンシェルジュ</span><time datetime="2026-12-06">12月6日</time></div>
+                <p><span class="sline">12月は『Christmas Magic』の季節だね。</span><span class="sline">SF STELLAR MIRAGEのクリスマスアルバム、全10曲フルで聴けるよ。</span><span class="sline">お部屋で流すだけでも、ちょっと特別な夜になるはず。</span></p>
+                <div class="like-row">
+                  <button class="like-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg><span class="count">0</span></button>
+                  <span class="tag">季節</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= 1F: LIVING ROOM ======= -->
+      <section id="floor1">
+        <div class="sec-head">
+          <div class="floor-no ic-coral" aria-hidden="true">1F</div>
+          <h2>リビングルーム</h2>
+        </div>
+        <p class="sec-sub">みんなが集まる、家の真ん中。藤永のミニブログと、この場所のことを置いています。</p>
+
+        <div class="room-block">
+          <div class="room-head">
+            <div class="icon ic-coral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg>
+            </div>
+            <h3><span class="where">1F リビングルーム</span>この場所について</h3>
+          </div>
+          <p>
+            SIDE-Uは、サロンのお知らせ欄ではありません。
+          </p>
+          <p>
+            新しいコースやオプション、お店で扱っているものも紹介しますが、<br />
+            それは「サロンとしての案内」というより、藤永個人の感想やこだわりとして伝えたくて置いています。
+          </p>
+          <p>
+            超個人的な切り口で失礼します、という場所です。
+          </p>
+          <p>
+            施術は、目の前のお客様お一人にしか届きません。<br />
+            でも占いや音楽なら、帰り道でも、眠る前でも、頑張る日の朝でも届けられる。
+          </p>
+          <p>
+            やっていることは全部、根っこは同じです。
+          </p>
+          <div class="roots">
+            <div class="root r1">癒したい<small>ほっとする時間を</small></div>
+            <div class="root r2">楽しませたい<small>ちょっとしたワクワクを</small></div>
+            <div class="root r3">勇気づけたい<small>背中をそっと押す言葉を</small></div>
+            <div class="root r4">労いたい<small>頑張るあなたへ</small></div>
+          </div>
+        </div>
+
+        <article class="blog-card">
+          <div class="from">
+            <img src="fujikun.jpg" alt="" width="104" height="104" />
+            <div>
+              <strong>ミニふじくん</strong> <span style="color:var(--ink-soft); font-weight:700; font-size:0.82rem;">が、藤永の言葉を預かってお届け</span><br />
+              <time datetime="2026-12-09" style="color:var(--ink-soft); font-weight:700; font-size:0.82rem;">2026年12月9日</time>
+            </div>
+          </div>
+          <h3>ミニブログ ― 施術室を飛び出したら、こんな場所ができました</h3>
+          <p>
+            サロンの施術は、目の前のお客様お一人に向けた時間です。<br />
+            もちろんそれが本業で、いちばん大切な仕事です。
+          </p>
+          <p>
+            でも、施術を受けていない時間にも、誰かのそばにいられたら。<br />
+            そう思って始めたのが、占いであり、音楽でした。
+          </p>
+          <p>
+            占いは、自分を見つめて労わるきっかけに。<br />
+            音楽は、眠る前や頑張る時間の横に。
+          </p>
+          <p>
+            やり方はばらばらでも、根っこにあるのは<br />
+            「誰かを癒したい、楽しませたい、勇気づけたい、労いたい」という気持ちひとつです。
+          </p>
+          <p>
+            SIDE-Uは、その全部を集めた小さな家です。<br />
+            サロンの公式な顔とは少し違う、個人的な感想や小さな発見を、<br />
+            ミニふじくんと むせちゃんに仕切ってもらいながら、ゆるく更新していきます。
+          </p>
+          <p>
+            お時間のあるときに、ふらっと寄ってみてください。
+          </p>
+          <p class="sign">— 藤永</p>
+        </article>
+      </section>
+
+      <!-- ======= GARDEN: SELFLOWER ======= -->
+      <section id="garden">
+        <div class="sec-head">
+          <div class="floor-no ic-leaf" aria-hidden="true">庭</div>
+          <h2>ガーデン</h2>
+        </div>
+        <p class="sec-sub">家の外の、開けた場所。風と光の中で、今の自分を眺める時間です。</p>
+
+        <div class="garden-card">
+          <div class="icon">
+            <img src="selflower-flower.jpg" alt="セルフラワーのカラフルなお花" width="128" height="128" />
+          </div>
+          <h3>セルフラワー</h3>
+          <p>
+            セルフ＋フラワー。
+          </p>
+          <p>
+            今の自分の状態を、お花の姿でそっと映し出すツールです。<br />
+            結果は断定しません。
+          </p>
+          <p>
+            眺めて、ほっとする時間にどうぞ。
+          </p>
+          <a class="go-btn gb-leaf" href="https://selfeelshinjuku.github.io/selflower-05.5/index.html/" target="_blank" rel="noopener">ガーデンへ出る →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <img class="foot-logo" src="logo.png" alt="SIDE-U" width="500" height="214" />
+        <p class="bye">今日も、あなたの横に。 — ミニふじくん＆むせちゃん</p>
+        <p class="small">SIDE-Uは、セルフィール新宿の藤永が個人的にお届けする場所です。</p>
+        <a class="salon-link" href="https://selfeel.net/" target="_blank" rel="noopener">セルフィール新宿のサイトはこちら →</a>
+        <a class="salon-link" href="https://selfeelshinjuku.github.io/yoyaku2/" target="_blank" rel="noopener">本業（サロン）のご予約はこちら →</a>
+      </div>
+    </footer>
+
+    <script>
+      // 今日の応援ひとこと
+      var words = [
+        "今日のあなたは、今日のままで十分です。",
+        "頑張った分だけ、ちゃんと休んでいいんです。",
+        "深呼吸ひとつ。それだけで、今日はもう前進です。",
+        "誰かのために頑張るあなたを、誰かが見ています。",
+        "小さな「できた」を、今日はひとつ数えてみて。",
+        "疲れたら座っていいんです。立っているだけが偉いんじゃない。",
+        "あなたのペースが、いちばん正しいペースです。",
+        "今日の終わりに、自分へ「おつかれさま」をどうぞ。"
+      ];
+      var wordEl = document.getElementById("hitokotoWord");
+      var lastIdx = -1;
+      document.getElementById("hitokotoBtn").addEventListener("click", function () {
+        var i;
+        do { i = Math.floor(Math.random() * words.length); } while (i === lastIdx);
+        lastIdx = i;
+        wordEl.textContent = words[i];
+      });
+
+      // つぶやき絞り込み
+      var filterBtns = document.querySelectorAll(".filter-btn");
+      var posts = document.querySelectorAll(".post");
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+          btn.setAttribute("aria-pressed", "true");
+          var f = btn.getAttribute("data-filter");
+          posts.forEach(function (p) {
+            p.hidden = !(f === "all" || p.getAttribute("data-who") === f);
+          });
+        });
+      });
+
+      // 画像やフォントの読み込みが終わったあと、表示領域の高さを
+      // 測り直してもらう合図を送る（最後までスクロールできるように）
+      function nudgeResize() { window.dispatchEvent(new Event("resize")); }
+      window.addEventListener("load", function () {
+        nudgeResize();
+        setTimeout(nudgeResize, 300);
+        setTimeout(nudgeResize, 1000);
+        setTimeout(nudgeResize, 2000);
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { nudgeResize(); });
+      }
+      document.querySelectorAll("img").forEach(function (img) {
+        if (!img.complete) { img.addEventListener("load", nudgeResize); }
+      });
+
+      // いいね（このページを開いている間だけの記録です）
+      document.querySelectorAll(".like-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var countEl = btn.querySelector(".count");
+          var n = parseInt(countEl.textContent, 10) || 0;
+          var liked = btn.classList.toggle("liked");
+          btn.setAttribute("aria-pressed", liked ? "true" : "false");
+          countEl.textContent = liked ? n + 1 : Math.max(0, n - 1);
+        });
+      });
+    </script>
+  </body>
+</html>
