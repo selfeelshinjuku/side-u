@@ -118,7 +118,7 @@
       .hero-logo {
         width: min(430px, 86%);
         height: auto;
-        aspect-ratio: 1291 / 552;
+        aspect-ratio: 960 / 540;
         margin: 0 auto;
         border-radius: 30px;
         box-shadow: var(--shadow);
@@ -603,7 +603,7 @@
 
       /* ---------- footer ---------- */
       footer { padding: 100px 0 40px; text-align: center; }
-      footer .foot-logo { width: 190px; height: auto; aspect-ratio: 1291 / 552; margin: 0 auto 16px; border-radius: 20px; }
+      footer .foot-logo { width: 190px; height: auto; aspect-ratio: 960 / 540; margin: 0 auto 16px; border-radius: 20px; }
       footer .bye { font-weight: 800; }
       footer .small { color: var(--ink-soft); font-size: 0.85rem; font-weight: 500; }
       footer .salon-link {
@@ -639,13 +639,130 @@
         html { scroll-behavior: auto; }
         .h-cloud, .puff, .spark { animation: none; }
       }
+
+      /* ---------- seasonal / time-of-day scene (auto, JS class switch) ---------- */
+      .h-sky { border-radius: 26px 26px 0 0; transition: background 0.8s ease; }
+      .house.time-morning .h-sky { background: linear-gradient(180deg, #ffe3ba 0%, #cfeeff 88%); }
+      .house.time-day .h-sky { background: linear-gradient(180deg, #8ec9ee 0%, #dcf2fd 88%); }
+      .house.time-evening .h-sky { background: linear-gradient(180deg, #6d5596 0%, #e8797a 62%, #ffb37a 100%); }
+      .house.time-night .h-sky { background: linear-gradient(180deg, #131a3d 0%, #3a4470 92%); }
+
+      .house.time-evening .h-sun { top: 24px; background: #ff9e4f; box-shadow: 0 0 0 9px rgba(255, 158, 79, 0.25); }
+      .house.time-night .h-sun { opacity: 0; }
+      .house.time-evening .h-cloud { opacity: 0.55; }
+      .house.time-night .h-cloud { opacity: 0.28; }
+
+      .h-moon {
+        position: absolute; right: 9%; top: 2px;
+        width: 34px; height: 34px; border-radius: 50%;
+        box-shadow: 10px 5px 0 0 #ffeeb8;
+        transform: rotate(-18deg);
+        opacity: 0; transition: opacity 0.8s ease;
+        pointer-events: none;
+      }
+      .house.time-evening .h-moon { opacity: 0.5; }
+      .house.time-night .h-moon { opacity: 1; }
+
+      .h-stars { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
+      .house.time-night .h-stars { opacity: 1; }
+      .h-stars i {
+        position: absolute; display: block;
+        width: 4px; height: 4px; border-radius: 50%;
+        background: #ffffff;
+        animation: twinkle 2.6s ease-in-out infinite alternate;
+      }
+      .h-stars i:nth-child(1) { left: 16%; top: 8px; }
+      .h-stars i:nth-child(2) { left: 34%; top: 20px; width: 3px; height: 3px; animation-delay: 0.5s; }
+      .h-stars i:nth-child(3) { left: 48%; top: 5px; animation-delay: 1s; }
+      .h-stars i:nth-child(4) { left: 60%; top: 24px; width: 3px; height: 3px; animation-delay: 0.3s; }
+      .h-stars i:nth-child(5) { left: 71%; top: 10px; animation-delay: 1.4s; }
+      .h-stars i:nth-child(6) { left: 84%; top: 26px; width: 3px; height: 3px; animation-delay: 0.8s; }
+      .h-stars i:nth-child(7) { left: 40%; top: 38px; width: 3px; height: 3px; animation-delay: 1.8s; }
+      .h-stars i:nth-child(8) { left: 90%; top: 6px; animation-delay: 1.2s; }
+
+      /* window glow at night (dormer window + warm walls) */
+      .house.time-evening .h-dormer { background: #ffe9a8; }
+      .house.time-night .h-dormer {
+        background: #ffe9a8;
+        box-shadow: 0 0 18px 7px rgba(255, 210, 62, 0.55), 0 4px 0 rgba(0, 0, 0, 0.08);
+      }
+      .house.time-night .h-walls { box-shadow: 10px 12px 0 var(--pop-shadow), inset 0 0 64px rgba(255, 180, 60, 0.20); }
+      .house.time-night .attic-card { box-shadow: 0 0 16px rgba(255, 210, 62, 0.35), 0 6px 0 rgba(0, 0, 0, 0.10); }
+
+      /* seasons: trees & ground */
+      .house.season-spring .h-tree.t1 { background: radial-gradient(circle at 35% 30%, #ffc7dd 0%, #f28bb4 78%); }
+      .house.season-spring .h-tree.t2 { background: #93cf9f; }
+      .house.season-summer .h-tree.t1 { background: #35985c; }
+      .house.season-summer .h-tree.t2 { background: #2f8f52; }
+      .house.season-summer .h-ground { background: #7cc95e; box-shadow: 0 10px 0 #4da34e; }
+      .house.season-autumn .h-tree.t1 { background: radial-gradient(circle at 35% 30%, #f2a54a 0%, #e07f35 78%); }
+      .house.season-autumn .h-tree.t2 { background: radial-gradient(circle at 35% 30%, #e2704e 0%, #cf5a3c 78%); }
+      .house.season-autumn .h-ground { background: #b9bd6d; box-shadow: 0 10px 0 #979c4e; }
+      .house.season-winter .h-tree { background: linear-gradient(180deg, #ffffff 0%, #fdfefe 32%, var(--tree) 78%); }
+      .house.season-winter .h-ground { background: linear-gradient(180deg, #ffffff 0%, #e9f3ed 100%); box-shadow: 0 10px 0 #c8ddd2; }
+      .house.season-winter .roof-front {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 46%),
+          repeating-linear-gradient(180deg, var(--roof) 0 17px, rgba(0, 0, 0, 0.055) 17px 19px);
+      }
+      .house.season-winter .h-chimney::before { background: #ffffff; }
+
+      /* christmas lights along the eaves (December) */
+      .h-lights {
+        position: absolute; z-index: 3;
+        left: 5%; right: 5%; bottom: 3px; height: 16px;
+        opacity: 0; pointer-events: none;
+        background-image:
+          radial-gradient(circle at 6px 8px, #ffd23e 3.2px, rgba(255, 210, 62, 0.35) 5.5px, transparent 7.5px),
+          radial-gradient(circle at 24px 8px, #ff6b4a 3.2px, rgba(255, 107, 74, 0.35) 5.5px, transparent 7.5px),
+          radial-gradient(circle at 42px 8px, #3ec6b8 3.2px, rgba(62, 198, 184, 0.35) 5.5px, transparent 7.5px),
+          radial-gradient(circle at 60px 8px, #f2609e 3.2px, rgba(242, 96, 158, 0.35) 5.5px, transparent 7.5px);
+        background-size: 72px 16px;
+        background-repeat: repeat-x;
+      }
+      .house.xmas .h-lights { opacity: 1; animation: lights-twinkle 1.6s ease-in-out infinite alternate; }
+      @keyframes lights-twinkle { from { filter: brightness(0.82); } to { filter: brightness(1.3); } }
+
+      /* falling particles: petals / leaves / snow (generated by JS) */
+      .h-fx {
+        position: absolute; inset: 0; z-index: 6;
+        overflow: hidden; pointer-events: none;
+        border-radius: 30px;
+      }
+      .h-fx i { position: absolute; top: -18px; display: none; opacity: 0; animation: fx-fall linear infinite; }
+      .house.season-spring .h-fx i {
+        display: block; width: 9px; height: 7px;
+        background: #f7a8c4; border-radius: 90% 4px 90% 4px;
+      }
+      .house.season-spring .h-fx i:nth-child(3n) { background: #fbc6da; }
+      .house.season-autumn .h-fx i {
+        display: block; width: 9px; height: 9px;
+        background: #e08a3c; border-radius: 2px 70% 2px 70%;
+      }
+      .house.season-autumn .h-fx i:nth-child(3n) { background: #c65b33; }
+      .house.season-winter .h-fx i {
+        display: block; width: 7px; height: 7px; border-radius: 50%;
+        background: #ffffff; box-shadow: 0 0 5px rgba(150, 180, 215, 0.9);
+      }
+      @keyframes fx-fall {
+        0% { transform: translate3d(0, -18px, 0) rotate(0deg); opacity: 0; }
+        7% { opacity: 0.95; }
+        30% { transform: translate3d(14px, 210px, 0) rotate(130deg); }
+        55% { transform: translate3d(-10px, 400px, 0) rotate(250deg); opacity: 0.95; }
+        85% { opacity: 0.8; }
+        100% { transform: translate3d(10px, 700px, 0) rotate(360deg); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .h-stars i, .house.xmas .h-lights, .h-fx i { animation: none; }
+        .h-fx i { display: none; }
+      }
     </style>
   </head>
   <body>
     <!-- ======= HERO ======= -->
     <header class="hero">
       <div class="wrap">
-        <img class="hero-logo" src="logo.png" alt="SIDE-U のロゴ" width="1291" height="552" />
+        <img class="hero-logo" src="logo.png" alt="SIDE-U のロゴ" width="960" height="540" />
         <h1 class="hero-tagline">いつも、<span class="accent">あなたの横に</span>。</h1>
         <p class="hero-lead">
           ここは、セルフィール新宿の藤永が「サロンとして」ではなく、<br />
@@ -689,6 +806,8 @@
         <div class="house">
           <div class="h-sky" aria-hidden="true">
             <span class="h-sun"></span>
+            <span class="h-moon"></span>
+            <span class="h-stars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="h-cloud cl1"></span>
             <span class="h-cloud cl2"></span>
             <span class="h-cloud cl3"></span>
@@ -700,6 +819,7 @@
             <span class="h-dormer" aria-hidden="true"></span>
             <span class="spark s1" aria-hidden="true"></span>
             <span class="spark s2" aria-hidden="true"></span>
+            <span class="h-lights" aria-hidden="true"></span>
             <span class="attic-card">
               <span class="h-tag">屋根裏ロフト</span>
               <span class="h-name">ポピュラー音楽</span>
@@ -752,6 +872,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15c-4 0-7-2.8-7-7 4 0 7 2.8 7 7z"/><path d="M12 11c0-4 2.8-7 7-7 0 4.2-3 7-7 7z"/><circle cx="12" cy="8" r="2.4" fill="currentColor" stroke="none"/></svg>
             </a>
           </div>
+          <div class="h-fx" aria-hidden="true"></div>
         </div>
         <p class="house-note">この下に、各お部屋のくわしい案内が続いています。<br />上から順に、のぞいていってください。</p>
       </section>
@@ -785,7 +906,7 @@
           </p>
 
           <div class="pick-grid">
-            <a class="pick p1" href="https://selfeelshinjuku.github.io/selfeel-pops/" target="_blank" rel="noopener">
+            <a class="pick p1" href="https://selfeelshinjuku.github.io/selfeel-pops/#showcase" target="_blank" rel="noopener">
               <span class="pick-top">
                 <img class="thumb" src="jacket-showcase.jpg" alt="THE GRAND SHOWCASE のジャケット" width="116" height="116" />
                 <span><span class="kind">ショーケースアルバム ／ 全30曲</span><h4>THE GRAND SHOWCASE</h4></span>
@@ -793,7 +914,7 @@
               <p><span class="sline">4組のアーティストが勢ぞろいした、ショーケースアルバム。</span><span class="sline">各グループの代表曲がぎゅっと詰まっています。</span><span class="sline">まずはここから聴くのがおすすめです。</span></p>
               <span class="go">聴いてみる →</span>
             </a>
-            <a class="pick p2" href="https://selfeelshinjuku.github.io/selfeel-pops/" target="_blank" rel="noopener">
+            <a class="pick p2" href="https://selfeelshinjuku.github.io/selfeel-pops/#pick" target="_blank" rel="noopener">
               <span class="pick-top">
                 <img class="thumb" src="jacket-christmas.jpg" alt="Christmas Magic のジャケット" width="116" height="116" />
                 <span><span class="kind">アルバム ／ 全10曲</span><h4>Christmas Magic</h4></span>
@@ -846,7 +967,7 @@
           </p>
 
           <div class="pick-grid">
-            <a class="pick p3" href="https://selfeelshinjuku.github.io/selfeel-music/" target="_blank" rel="noopener">
+            <a class="pick p3" href="https://selfeelshinjuku.github.io/selfeel-music/#healing" target="_blank" rel="noopener">
               <span class="pick-top">
                 <img class="thumb" src="jacket-healing.jpg" alt="HEALING &amp; NATURE SOUNDS のジャケット" width="116" height="116" />
                 <span><span class="kind">アルバム ／ 全25曲</span><h4>HEALING &amp; NATURE SOUNDS</h4></span>
@@ -854,7 +975,7 @@
               <p><span class="sline">自然音とヒーリング音楽を集めたアルバム。</span><span class="sline">波の音や小川のせせらぎ、鳥の声まで入っています。</span><span class="sline">サロンの空気を、そのままご自宅へ。</span></p>
               <span class="go">聴いてみる →</span>
             </a>
-            <a class="pick p3" href="https://selfeelshinjuku.github.io/selfeel-music/" target="_blank" rel="noopener">
+            <a class="pick p3" href="https://selfeelshinjuku.github.io/selfeel-music/#velvet" target="_blank" rel="noopener">
               <span class="pick-top">
                 <img class="thumb" src="jacket-velvet.jpg" alt="VELVET ECHOES のジャケット" width="116" height="116" />
                 <span><span class="kind">ミニアルバム ／ 全9曲</span><h4>VELVET ECHOES</h4></span>
@@ -1086,7 +1207,7 @@
 
     <footer>
       <div class="wrap">
-        <img class="foot-logo" src="logo.png" alt="SIDE-U" width="500" height="214" />
+        <img class="foot-logo" src="logo.png" alt="SIDE-U" width="500" height="281" />
         <p class="bye">今日も、あなたの横に。 — ミニふじくん＆むせちゃん</p>
         <p class="small">SIDE-Uは、セルフィール新宿の藤永が個人的にお届けする場所です。</p>
         <a class="salon-link" href="https://selfeel.net/" target="_blank" rel="noopener">セルフィール新宿のサイトはこちら →</a>
@@ -1116,16 +1237,20 @@
       });
 
       // つぶやき絞り込み
+      // 投稿はライブJSONで差し替わることがあるので、押した時点の投稿を取り直す
       var filterBtns = document.querySelectorAll(".filter-btn");
-      var posts = document.querySelectorAll(".post");
+      var currentFilter = "all";
+      function applyFilter() {
+        document.querySelectorAll(".post").forEach(function (p) {
+          p.hidden = !(currentFilter === "all" || p.getAttribute("data-who") === currentFilter);
+        });
+      }
       filterBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
           filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
           btn.setAttribute("aria-pressed", "true");
-          var f = btn.getAttribute("data-filter");
-          posts.forEach(function (p) {
-            p.hidden = !(f === "all" || p.getAttribute("data-who") === f);
-          });
+          currentFilter = btn.getAttribute("data-filter");
+          applyFilter();
         });
       });
 
@@ -1146,15 +1271,142 @@
       });
 
       // いいね（このページを開いている間だけの記録です）
-      document.querySelectorAll(".like-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
+      // 投稿がライブJSONで差し替わっても効くよう、フィードへの委任で受ける
+      var feedEl = document.getElementById("feed");
+      if (feedEl) {
+        feedEl.addEventListener("click", function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest(".like-btn") : null;
+          if (!btn || !feedEl.contains(btn)) return;
           var countEl = btn.querySelector(".count");
           var n = parseInt(countEl.textContent, 10) || 0;
           var liked = btn.classList.toggle("liked");
           btn.setAttribute("aria-pressed", liked ? "true" : "false");
           countEl.textContent = liked ? n + 1 : Math.max(0, n - 1);
         });
-      });
+      }
+
+      // つぶやきを予約マスターのライブJSONから読み込む（サロンサイトと統合）
+      // データ形式はサロン側（tsubuyaki.js）と同じ:
+      //   { author: "fujikun" | "muse", name, role, date, text }
+      //   （{ character, body } 形式で来た場合も同じ投稿として扱う）
+      // 取れない・空のときは、このページに埋め込まれた投稿を予備としてそのまま表示する
+      (function () {
+        var GAS_URL = "https://script.google.com/macros/s/AKfycbwjqPciyK083tSIHRThsHAlGMXj3nI42kS1mHvuTkOpS_eGZCA6yJPuhFi0HkbxIWlVSw/exec";
+        if (!feedEl || !window.fetch) return;
+        var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg>';
+        function esc(s) {
+          return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+        // 本文は変えず、表示だけ文（。）ごとに1行ずつに分ける（サロン側と同じ規則）
+        function sentencesHtml(t) {
+          var chunks = String(t == null ? "" : t).split(/\n+/);
+          var spans = [];
+          chunks.forEach(function (c) {
+            var re = /[^。]*。/g, m, last = 0, sentences = [];
+            while ((m = re.exec(c)) !== null) { sentences.push(m[0]); last = re.lastIndex; }
+            if (c.slice(last).trim() !== "") sentences.push(c.slice(last));
+            sentences.forEach(function (s) {
+              if (s.trim() !== "") spans.push('<span class="sline">' + esc(s) + "</span>");
+            });
+          });
+          if (!spans.length) spans.push('<span class="sline">' + esc(t) + "</span>");
+          return "<p>" + spans.join("") + "</p>";
+        }
+        function fmtDate(dstr) {
+          var d = new Date(dstr);
+          if (isNaN(d.getTime())) return String(dstr == null ? "" : dstr);
+          return (d.getMonth() + 1) + "月" + d.getDate() + "日";
+        }
+        function dateAttr(dstr) {
+          var s = String(dstr == null ? "" : dstr);
+          return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : s;
+        }
+        // キャラクター対応付け（サロン側と同じ規則）:
+        //   むせちゃん = assist（アシスタント／musechan.jpg）
+        //   ミニふじくん = host（コンシェルジュ／fujikun.jpg）
+        function normalize(p) {
+          if (!p) return null;
+          var who = (p.author === "muse" || p.character === "むせちゃん") ? "assist" : "host";
+          var text = p.text != null ? p.text : (p.body != null ? p.body : "");
+          if (!String(text).trim()) return null;
+          return {
+            who: who,
+            name: p.name || p.character || (who === "assist" ? "むせちゃん" : "ミニふじくん"),
+            role: p.role || (who === "assist" ? "アシスタント" : "コンシェルジュ"),
+            date: p.date || "",
+            text: text
+          };
+        }
+        function card(p) {
+          var avatar = p.who === "assist" ? "musechan.jpg" : "fujikun.jpg";
+          return '<article class="post ' + p.who + '" data-who="' + p.who + '">' +
+            '<img class="avatar" src="' + avatar + '" alt="" width="108" height="108" />' +
+            "<div>" +
+            '<div class="meta"><span class="pname">' + esc(p.name) + '</span><span class="prole">' + esc(p.role) + "</span>" +
+            '<time datetime="' + esc(dateAttr(p.date)) + '">' + esc(fmtDate(p.date)) + "</time></div>" +
+            sentencesHtml(p.text) +
+            '<div class="like-row"><button class="like-btn" type="button" aria-pressed="false">' + HEART + '<span class="count">0</span></button></div>' +
+            "</div></article>";
+        }
+        fetch(GAS_URL, { cache: "no-cache" })
+          .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+          .then(function (data) {
+            var posts = ((data && data.tsubuyaki) || []).map(normalize).filter(function (p) { return !!p; });
+            if (!posts.length) return; // 空なら予備の埋め込み投稿のまま
+            posts.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+            feedEl.innerHTML = posts.map(card).join("");
+            applyFilter();
+            nudgeResize();
+          })
+          .catch(function () { /* 取得できなければ予備の埋め込み投稿をそのまま表示 */ });
+      })();
+    </script>
+    <script>
+      // お家の風景：開いた人の端末の日時で、季節と時間帯を自動で切り替える（ファイル入れ替え不要）
+      (function () {
+        function seasonOf(month) {
+          if (month >= 3 && month <= 5) return "spring";
+          if (month >= 6 && month <= 8) return "summer";
+          if (month >= 9 && month <= 11) return "autumn";
+          return "winter";
+        }
+        function timeOf(hour) {
+          if (hour >= 5 && hour < 10) return "morning";
+          if (hour >= 10 && hour < 16) return "day";
+          if (hour >= 16 && hour < 19) return "evening";
+          return "night";
+        }
+        function applyScene(date) {
+          var house = document.querySelector(".house");
+          if (!house) return null;
+          var d = date || new Date();
+          var season = seasonOf(d.getMonth() + 1);
+          var time = timeOf(d.getHours());
+          house.classList.add("season-" + season);
+          house.classList.add("time-" + time);
+          if (d.getMonth() + 1 === 12) house.classList.add("xmas");
+          return { season: season, time: time, xmas: d.getMonth() + 1 === 12 };
+        }
+        function makeParticles() {
+          var fx = document.querySelector(".house .h-fx");
+          if (!fx) return 0;
+          var n = 14;
+          for (var i = 0; i < n; i++) {
+            var p = document.createElement("i");
+            var left = ((i * 67) % 96) + ((i * 13) % 5);
+            p.style.left = left + "%";
+            p.style.animationDuration = 7 + ((i * 37) % 6) + "s";
+            p.style.animationDelay = "-" + ((i * 29) % 12) + "s";
+            fx.appendChild(p);
+          }
+          return n;
+        }
+        var scene = applyScene(new Date());
+        makeParticles();
+        window.sideuScene = { apply: applyScene, seasonOf: seasonOf, timeOf: timeOf, last: scene };
+      })();
     </script>
   </body>
 </html>
