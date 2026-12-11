@@ -1408,5 +1408,222 @@
         window.sideuScene = { apply: applyScene, seasonOf: seasonOf, timeOf: timeOf, last: scene };
       })();
     </script>
-  </body>
+  <!-- rt-reaction-tracking -->
+<script>
+(function () {
+"use strict";
+
+/* ===== 反応の記録（閲覧・再生・いいね・反応）=====
+   数だけを記録します。個人情報は送りません。
+   送信に失敗してもページの動きには影響しません。 */
+var RT_URL = "https://script.google.com/macros/s/AKfycbwjqPciyK083tSIHRThsHAlGMXj3nI42kS1mHvuTkOpS_eGZCA6yJPuhFi0HkbxIWlVSw/exec";
+var RT_PAGE = "SIDE-U";
+function rtSend(kind, target) {
+  try {
+    var body = JSON.stringify({ type: "event", page: RT_PAGE, kind: kind, target: target || "" });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(RT_URL, new Blob([body], { type: "text/plain" }));
+    } else {
+      fetch(RT_URL, { method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "text/plain" }, body: body }).catch(function () {});
+    }
+  } catch (e) { /* 記録できなくても何もしない */ }
+}
+rtSend("view", "");
+
+})();
+</script>
+
+<style>
+/* SNSシェアボタン */
+.rt-share{max-width:36em;margin:44px auto 8px;padding:24px 20px 20px;text-align:center}
+.rt-share p{margin:0 0 16px;font-size:.95rem;line-height:2;opacity:.85}
+.rt-share-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.rt-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:48px;padding:9px 22px;border-radius:999px;font:inherit;font-size:.95rem;
+  font-weight:700;letter-spacing:.03em;cursor:pointer;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;transition:transform .15s,opacity .2s;
+  border:1.5px solid var(--line,var(--card-border,rgba(150,130,105,.5)));
+  background:var(--card,rgba(255,255,255,.08));color:inherit}
+.rt-share-btn:active{transform:scale(.96)}
+.rt-share-main{border-color:var(--sand,#e3b96f);background:var(--sand-soft,rgba(227,185,111,.18))}
+.rt-share-line{border-color:rgba(6,199,85,.55);color:#06a34a}
+.rt-share-x{border-color:rgba(120,120,120,.55)}
+</style>
+<!-- rt-share-buttons -->
+<script>
+(function () {
+"use strict";
+
+/* ===== SNSシェアボタン ===== */
+var SHARE_TEXT = "ミニふじくんとむせちゃんの小さなお家、SIDE-U。占いや音楽のお部屋があるよ";
+var SHARE_URL = "https://selfeelshinjuku.github.io/side-u/";
+var SHARE_TITLE = "SIDE-U｜いつも、あなたの横に";
+
+var box = document.createElement("div");
+box.className = "rt-share";
+box.innerHTML =
+  "<p>よかったら、シェアしてね。</p>" +
+  '<div class="rt-share-btns">' +
+    '<button type="button" class="rt-share-btn rt-share-main">シェアする</button>' +
+    '<a class="rt-share-btn rt-share-line" target="_blank" rel="noopener" href="' +
+      "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(SHARE_URL) +
+      '">LINE</a>' +
+    '<a class="rt-share-btn rt-share-x" target="_blank" rel="noopener" href="' +
+      "https://twitter.com/intent/tweet?text=" + encodeURIComponent(SHARE_TEXT) +
+      "&url=" + encodeURIComponent(SHARE_URL) +
+      '">X</a>' +
+  "</div>";
+
+var anchor = document.querySelector("footer");
+if (anchor && anchor.parentNode) {
+  anchor.parentNode.insertBefore(box, anchor);
+} else {
+  document.body.appendChild(box);
+}
+
+var mainBtn = box.querySelector(".rt-share-main");
+mainBtn.addEventListener("click", function () {
+  if (navigator.share) {
+    navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL })
+      .catch(function () { /* キャンセル時は何もしない */ });
+    return;
+  }
+  /* 共有シートが無い環境ではリンクコピー */
+  var done = function () {
+    mainBtn.textContent = "コピーしました";
+    setTimeout(function () { mainBtn.textContent = "シェアする"; }, 2000);
+  };
+  var text = SHARE_TEXT + " " + SHARE_URL;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () {});
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+});
+
+})();
+</script>
+
+<!-- 先頭に戻るボタン（常時表示・半透明） -->
+<style>
+.rt-topbtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:999;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,107,74,.45);background:rgba(255,255,255,.72);color:#e8502f;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.14);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:0;-webkit-tap-highlight-color:transparent}
+.rt-topbtn:active{transform:scale(.94)}
+.rt-topbtn svg{width:22px;height:22px;display:block}
+</style>
+<button type="button" class="rt-topbtn" id="rtTopBtn" aria-label="先頭に戻る" title="先頭に戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById("rtTopBtn");
+  if(!b)return;
+  b.addEventListener("click",function(){
+    var reduce=false;
+    try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+    window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+  });
+})();
+</script>
+
+<!-- お気に入り登録の案内ボタン -->
+<style>
+.rt-fav-wrap{margin:22px 0 4px;text-align:left}
+.rt-fav-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;
+  padding:9px 22px;border-radius:999px;font:inherit;font-size:.95rem;font-weight:800;
+  letter-spacing:.03em;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  border:1.5px solid var(--sunny,#ffb703);background:var(--sunny-soft,#fff3d1);
+  color:var(--sunny-deep,#a86e00);transition:transform .15s}
+.rt-fav-btn:active{transform:scale(.96)}
+.rt-fav-btn svg{width:20px;height:20px;display:block;flex:none}
+.rt-fav-overlay{position:fixed;inset:0;z-index:1000;display:none;
+  align-items:center;justify-content:center;padding:20px;
+  background:rgba(51,48,46,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.rt-fav-overlay.open{display:flex}
+.rt-fav-card{background:var(--surface,#fff);color:var(--ink,#33302e);
+  border-radius:26px;box-shadow:var(--shadow,0 10px 30px rgba(0,0,0,.18));
+  max-width:26em;width:100%;max-height:calc(100dvh - 40px);overflow-y:auto;
+  padding:28px 26px 24px;line-height:2}
+.rt-fav-card h2{margin:0 0 10px;font-size:1.15rem;line-height:1.7;
+  display:flex;align-items:center;gap:9px}
+.rt-fav-card h2 svg{width:22px;height:22px;flex:none;color:var(--sunny,#ffb703)}
+.rt-fav-card h3{margin:18px 0 2px;font-size:1rem;color:var(--coral-deep,#e8502f)}
+.rt-fav-card p{margin:0;font-size:.95rem}
+.rt-fav-close{display:block;margin:22px auto 0;min-height:48px;padding:9px 34px;
+  border-radius:999px;font:inherit;font-size:.95rem;font-weight:800;cursor:pointer;
+  border:1.5px solid var(--coral,#ff6b4a);background:var(--coral-soft,#ffe9e1);
+  color:var(--coral-deep,#e8502f);-webkit-tap-highlight-color:transparent;
+  transition:transform .15s}
+.rt-fav-close:active{transform:scale(.96)}
+</style>
+<script>
+(function () {
+"use strict";
+
+/* ===== お気に入り登録の案内ボタン ===== */
+var STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+  '<path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47L2.6 9.45l6.5-.95z"/></svg>';
+
+var wrap = document.createElement("div");
+wrap.className = "rt-fav-wrap";
+wrap.innerHTML =
+  '<button type="button" class="rt-fav-btn" aria-haspopup="dialog" aria-expanded="false">' +
+    STAR + "お気に入りに登録</button>";
+
+var leads = document.querySelectorAll(".hero-lead");
+var anchor = leads.length ? leads[leads.length - 1] : null;
+if (anchor && anchor.parentNode) {
+  anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+} else {
+  document.body.insertBefore(wrap, document.body.firstChild);
+}
+
+var overlay = document.createElement("div");
+overlay.className = "rt-fav-overlay";
+overlay.innerHTML =
+  '<div class="rt-fav-card" role="dialog" aria-modal="true" aria-labelledby="rtFavTitle">' +
+    '<h2 id="rtFavTitle">' + STAR + "お気に入り登録のしかた</h2>" +
+    "<h3>iPhoneのSafariの場合</h3>" +
+    "<p>1. 下の共有ボタン（四角に上矢印）を押す<br />" +
+    "2. 『ブックマークに追加』を選ぶ</p>" +
+    "<p>ホーム画面に置きたいときは<br />" +
+    "『ホーム画面に追加』を選んでね。</p>" +
+    "<h3>AndroidのChromeの場合</h3>" +
+    "<p>右上のメニューから『ブックマークに追加』、<br />" +
+    "または『ホーム画面に追加』を選んでね。</p>" +
+    '<button type="button" class="rt-fav-close">閉じる</button>' +
+  "</div>";
+document.body.appendChild(overlay);
+
+var btn = wrap.querySelector(".rt-fav-btn");
+var closeBtn = overlay.querySelector(".rt-fav-close");
+
+function openCard() {
+  overlay.classList.add("open");
+  btn.setAttribute("aria-expanded", "true");
+  closeBtn.focus();
+}
+function closeCard() {
+  overlay.classList.remove("open");
+  btn.setAttribute("aria-expanded", "false");
+  btn.focus();
+}
+
+btn.addEventListener("click", openCard);
+closeBtn.addEventListener("click", closeCard);
+overlay.addEventListener("click", function (e) {
+  if (e.target === overlay) closeCard();
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && overlay.classList.contains("open")) closeCard();
+});
+
+})();
+</script>
+</body>
 </html>
