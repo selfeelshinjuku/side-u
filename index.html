@@ -469,6 +469,35 @@
       .root.r3 { background: var(--teal-soft); }
       .root.r4 { background: var(--grape-soft); }
 
+      /* ---------- mascots (living room) ---------- */
+      .mascots { margin-top: 44px; }
+      .mascots h4 { font-size: 1.12rem; font-weight: 900; margin: 0 0 20px; }
+      .mascots figure { margin: 0 0 28px; text-align: center; }
+      .mascots figure img {
+        width: 100%; max-width: 560px; height: auto;
+        border-radius: 22px; border: 4px solid var(--surface);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+      }
+      .mascot-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .mascot {
+        border-radius: 20px;
+        padding: 18px 18px 15px;
+      }
+      .mascot .m-name { font-weight: 900; font-size: 1.02rem; }
+      .mascot .m-role { font-weight: 800; font-size: 0.8rem; color: var(--ink-soft); margin-left: 6px; }
+      .mascot p { margin: 8px 0 0; font-size: 0.94rem; line-height: 1.85; }
+      .mascot.m1 { background: var(--coral-soft); }
+      .mascot.m2 { background: var(--sunny-soft); }
+      .mascot.m3 { background: var(--teal-soft); }
+      .mascot.m4 { background: var(--grape-soft); }
+      @media (max-width: 560px) {
+        .mascot-list { grid-template-columns: 1fr; }
+      }
+
       /* ---------- hitokoto ---------- */
       .hitokoto {
         background: var(--surface);
@@ -581,6 +610,26 @@
       .blog-card p { margin: 0 0 26px; }
       .blog-card p:last-child { margin-bottom: 0; }
       .blog-card .sign { text-align: right; font-weight: 800; color: var(--ink-soft); }
+
+
+      /* ---------- 枠内スクロール（2026-12-11） ---------- */
+      .scroll-box {
+        max-height: min(68vh, 620px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding: 6px 10px 14px 2px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--coral) transparent;
+      }
+      .scroll-box::-webkit-scrollbar { width: 6px; }
+      .scroll-box::-webkit-scrollbar-thumb { background: var(--coral); border-radius: 999px; }
+      .scroll-box::-webkit-scrollbar-track { background: transparent; }
+      .scroll-hint {
+        margin: 0 0 14px; font-size: 0.82rem; font-weight: 800;
+        color: var(--ink-soft); text-align: center;
+      }
+      .blog-scroll { max-height: min(72vh, 700px); }
 
       /* ---------- garden ---------- */
       .garden-card {
@@ -874,6 +923,451 @@
           </div>
           <div class="h-fx" aria-hidden="true"></div>
         </div>
+
+        <!-- ======= 玄関チェックイン ======= -->
+        <style>
+          .ck-card{margin:34px auto 6px;max-width:640px;background:linear-gradient(165deg,var(--sunny-soft),var(--surface) 55%,var(--leaf-soft));border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px 24px;text-align:center}
+          .ck-card.ck-folded{padding:14px 18px}
+          .ck-head{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+          .ck-faces{display:flex}
+          .ck-faces img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid var(--surface);box-shadow:0 4px 12px var(--pop-shadow)}
+          .ck-faces img+img{margin-left:-14px}
+          .ck-names{font-size:.82rem;color:var(--ink-soft);font-weight:700;line-height:1.7;text-align:left}
+          .ck-two{margin:18px auto 0;max-width:460px}
+          .ck-two img{width:100%;height:auto;display:block;border-radius:22px;border:3px solid var(--surface);box-shadow:0 8px 24px var(--pop-shadow)}
+          .ck-two figcaption{font-size:.9rem;font-weight:800;color:var(--coral-deep);margin-top:10px;line-height:1.9}
+          .ck-greet{font-size:1.08rem;font-weight:800;line-height:2;margin:16px 0 4px}
+          .ck-greet .sline{display:block}
+          .ck-sub{color:var(--ink-soft);font-size:.92rem;line-height:1.9;margin:6px 0 0}
+          .ck-btns{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+          .ck-btn{min-height:56px;border-radius:999px;font:inherit;font-size:1.02rem;font-weight:800;cursor:pointer;padding:12px 20px;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+          .ck-btn:active{transform:scale(.97)}
+          .ck-btn-main{border:none;background:var(--coral);color:#fff;box-shadow:0 8px 20px rgba(232,80,47,.28)}
+          .ck-btn-sub{border:2px solid var(--line);background:var(--surface);color:var(--ink-soft)}
+          .ck-moods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+          .ck-mood{min-height:64px;border-radius:20px;border:2.5px solid var(--line);background:var(--surface);font:inherit;font-size:1rem;font-weight:800;color:var(--ink);cursor:pointer;padding:12px 8px;line-height:1.6;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+          .ck-mood:active{transform:scale(.96)}
+          .ck-garden{margin:18px auto 0;max-width:320px}
+          .ck-garden svg{width:100%;height:auto;display:block}
+          .ck-flower-label{font-size:.9rem;font-weight:800;color:var(--leaf-deep);margin-top:6px;line-height:1.8}
+          .ck-collection{font-size:.82rem;color:var(--ink-soft);margin-top:8px;line-height:1.9}
+          .ck-msg{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:18px 20px;text-align:left;line-height:2.05;font-size:1rem;margin-top:18px}
+          .ck-msg .ck-from{font-weight:800;color:var(--coral-deep);font-size:.88rem;display:block;margin-bottom:4px}
+          .ck-note{font-size:.9rem;color:var(--leaf-deep);font-weight:700;margin-top:14px;line-height:1.9}
+          .ck-room{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:var(--coral);color:#fff;font-weight:800;font-size:1.02rem;text-decoration:none;margin-top:18px;padding:12px 20px;box-shadow:0 8px 20px rgba(232,80,47,.28)}
+          .ck-linkbtn{background:none;border:none;font:inherit;font-size:.92rem;font-weight:700;color:var(--ink-soft);text-decoration:underline;cursor:pointer;min-height:48px;padding:8px 12px;margin-top:6px}
+          .ck-today-card{margin-top:22px;background:linear-gradient(165deg,#fff8ec,#fff);border:2.5px solid var(--sunny);border-radius:24px;padding:22px 18px;color:#4a3428}
+          .ck-today-card .ck-tc-head{font-size:.78rem;letter-spacing:.25em;color:#b07a4a;font-weight:800}
+          .ck-today-card .ck-tc-flower{max-width:200px;margin:8px auto 0}
+          .ck-today-card .ck-tc-flower svg{width:100%;height:auto;display:block}
+          .ck-today-card .ck-tc-msg{font-size:1.12rem;font-weight:800;line-height:1.95;margin-top:8px}
+          .ck-today-card .ck-tc-meta{font-size:.85rem;color:#8a6a55;line-height:1.9;margin-top:8px}
+          .ck-share-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+          .ck-share-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 22px;border-radius:999px;font:inherit;font-size:.95rem;font-weight:800;cursor:pointer;text-decoration:none;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+          .ck-share-line{border-color:rgba(6,199,85,.55);color:#06a34a}
+          .ck-share-x{border-color:rgba(120,120,120,.55)}
+          .ck-hidden{display:none!important}
+          .ck-reopen{width:100%;background:none;border:none;font:inherit;font-weight:800;color:var(--ink-soft);cursor:pointer;min-height:48px;font-size:.95rem}
+          @media (prefers-reduced-motion:reduce){.ck-btn,.ck-mood{transition:none}}
+        </style>
+        <div class="ck-card" id="ckCard">
+          <div id="ckMain">
+            <div class="ck-head">
+              <div class="ck-faces">
+                <img src="fujikun.jpg" alt="ミニふじくん" width="58" height="58" />
+                <img src="musechan.jpg" alt="むせちゃん" width="58" height="58" />
+              </div>
+              <div class="ck-names">ミニふじくん／コンシェルジュ<br />むせちゃん／アシスタント</div>
+            </div>
+
+            <figure class="ck-two" id="ckTwo">
+              <img id="ckTwoImg" src="two-normal.webp" alt="むせちゃんとミニふじくんのツーショット" loading="lazy" />
+              <figcaption id="ckTwoCap">いつも、あなたの横に。</figcaption>
+            </figure>
+
+            <div id="ckStepGreet">
+              <p class="ck-greet">
+                <span class="sline" id="ckGreetTime">こんにちは。</span>
+                <span class="sline">いらっしゃいませ。</span>
+                <span class="sline">今の気分に合うお部屋へ、</span>
+                <span class="sline">ご案内しましょうか？</span>
+              </p>
+              <p class="ck-sub" id="ckGreetSub">気分を教えてくれると、庭のお花に水をあげられます。</p>
+              <div class="ck-btns">
+                <button type="button" class="ck-btn ck-btn-main" id="ckYes">はい、案内お願いします</button>
+                <button type="button" class="ck-btn ck-btn-sub" id="ckNo">自由に過ごします</button>
+              </div>
+            </div>
+
+            <div id="ckStepMood" class="ck-hidden">
+              <p class="ck-greet"><span class="sline">ありがとうございます。</span><span class="sline">今の気分は、どれに近いですか？</span></p>
+              <div class="ck-moods" id="ckMoods"></div>
+              <button type="button" class="ck-linkbtn" id="ckMoodBack">やっぱり自由に過ごします</button>
+            </div>
+
+            <div id="ckStepResult" class="ck-hidden">
+              <div class="ck-garden" id="ckGarden"></div>
+              <div class="ck-flower-label" id="ckFlowerLabel"></div>
+              <div class="ck-collection" id="ckCollection"></div>
+              <p class="ck-note" id="ckWaterNote"></p>
+              <div class="ck-msg"><span class="ck-from">ミニふじくん／コンシェルジュ</span><span id="ckMsgText"></span></div>
+              <a class="ck-room" id="ckRoomBtn" href="#">お部屋へご案内します</a>
+              <div>
+                <button type="button" class="ck-linkbtn" id="ckChangeMood">気分を変える</button>
+              </div>
+
+              <div class="ck-today-card" id="ckTodayCard">
+                <div class="ck-tc-head">SIDE-U ・ 今日のカード</div>
+                <div class="ck-tc-flower" id="ckTcFlower"></div>
+                <div class="ck-tc-msg" id="ckTcMsg"></div>
+                <div class="ck-tc-meta" id="ckTcMeta"></div>
+                <div class="ck-tc-meta">ミニふじくん／コンシェルジュ ・ むせちゃん／アシスタント</div>
+              </div>
+              <div class="ck-share-row">
+                <button type="button" class="ck-share-btn" id="ckSaveBtn">カードを画像で保存</button>
+                <a class="ck-share-btn ck-share-line" id="ckLineBtn" target="_blank" rel="noopener" href="#">LINEでシェア</a>
+                <a class="ck-share-btn ck-share-x" id="ckXBtn" target="_blank" rel="noopener" href="#">Xでシェア</a>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="ck-reopen ck-hidden" id="ckReopen">玄関で、ミニふじくんが待っています ― 案内を聞く</button>
+        </div>
+        <script>
+        (function () {
+          "use strict";
+          var LS_KEY = "sideu-checkin-v1";
+          var RT_URL = "https://script.google.com/macros/s/AKfycbwjqPciyK083tSIHRThsHAlGMXj3nI42kS1mHvuTkOpS_eGZCA6yJPuhFi0HkbxIWlVSw/exec";
+          var SITE_URL = "https://selfeelshinjuku.github.io/side-u/";
+
+          /* 季節のツーショット写真（訪問者の端末日付で自動切替） */
+          (function () {
+            var fig = document.getElementById("ckTwo");
+            var img = document.getElementById("ckTwoImg");
+            var cap = document.getElementById("ckTwoCap");
+            if (!fig || !img || !cap) return;
+            var now = new Date();
+            var md = (now.getMonth() + 1) * 100 + now.getDate();
+            var season = { src: "two-normal.webp", cap: "いつも、あなたの横に。" };
+            var SCHEDULE = [
+              [1107, 1107, "two-birthday.jpg", "今日は特別な日。ハッピーバースデー！"],
+              [1201, 1225, "two-christmas.jpg", "メリークリスマス。"],
+              [101, 107, "two-newyear.jpg", "あけましておめでとうございます。"],
+              [201, 214, "two-valentine.jpg", "ハッピーバレンタイン。"],
+              [225, 303, "two-hinamatsuri.jpg", "ひなまつり。"],
+              [401, 407, "two-entrance.jpg", "入学・進級おめでとう。"],
+              [429, 505, "two-kodomo.jpg", "こどもの日。"],
+              [608, 614, "two-rainy.jpg", "梅雨の季節。雨の日も、ほっと。"],
+              [701, 707, "two-tanabata.jpg", "七夕。願いごと、届きますように。"],
+              [808, 814, "two-festival.jpg", "夏祭り。"],
+              [915, 921, "two-moon.jpg", "お月見。"],
+              [1025, 1031, "two-halloween.jpg", "ハッピーハロウィン。"],
+              [1109, 1115, "two-shichigosan.jpg", "七五三。"]
+            ];
+            for (var i = 0; i < SCHEDULE.length; i++) {
+              if (md >= SCHEDULE[i][0] && md <= SCHEDULE[i][1]) {
+                season = { src: SCHEDULE[i][2], cap: SCHEDULE[i][3] };
+                break;
+              }
+            }
+            img.addEventListener("error", function () { fig.style.display = "none"; });
+            if (img.getAttribute("src") !== season.src) img.setAttribute("src", season.src);
+            cap.textContent = season.cap;
+          })();
+
+          /* 気分ごとの返事: 受け止め6通り × 寄り添い5通り = 30通り（計180通り） */
+          var MOODS = [
+            { name: "ほっとしたい", color: "#f2a65a", roomLabel: "おやすみ前のほっとスイッチへ", roomUrl: "https://selfeelshinjuku.github.io/hot-switch/",
+              open: ["そっか、ほっとしたい日なんだね。", "うんうん、今日もよく頑張ったね。", "ほっとしたい気持ち、大切にしていいんだよ。", "ここでは、力を抜いて大丈夫だよ。", "温かい気持ちになりたい日だね。", "よく来てくれたね。まずは深呼吸しよう。"],
+              body: ["温かい飲み物を一口どうぞ。", "肩の力を、そっと抜いてみてね。", "ほっとスイッチのお部屋で、ゆっくりしていってね。", "今日は、ほっとしていい日だよ。", "毛布にくるまるみたいな時間を、どうぞ。"],
+              card: ["今日は、ほっとしていい日。", "温かい一息が、明日の力になるよ。", "ほっとする時間は、心の栄養だね。", "がんばった日ほど、ゆっくりね。", "小さなほっとが、積み重なっていくよ。", "あなたのペースで、大丈夫。"] },
+            { name: "ちょっと疲れた", color: "#7fb069", roomLabel: "ヒーリング音楽のお部屋へ", roomUrl: "https://selfeelshinjuku.github.io/selfeel-music/",
+              open: ["うんうん、ちょっと疲れたんだね。", "おつかれさま。よく来てくれたね。", "疲れた日は、無理しなくて大丈夫だよ。", "そっか、今日もいっぱい動いたんだね。", "疲れを感じられるのは、頑張った証拠だよ。", "ここで少し、休んでいってね。"],
+              body: ["ヒーリング音楽を小さく流すのもいいね。", "深呼吸を3回、ゆっくりどうぞ。", "休むことも、大事なお仕事だよ。", "目を閉じて、音に身を任せてみてね。", "今夜は早めに、ゆるめる時間を作ろう。"],
+              card: ["休むことも、大事なお仕事。", "疲れた日は、優しくね。", "小さな休息が、心を整えてくれるよ。", "今日の頑張り、ちゃんと見てるよ。", "ゆるめる時間も、あなたの味方。", "おつかれさま。それだけで十分だよ。"] },
+            { name: "なんだかモヤモヤ", color: "#6a8eae", roomLabel: "セルフラワーの庭へ", roomUrl: "https://selfeelshinjuku.github.io/selflower-05.5/index.html/",
+              open: ["モヤモヤする日もあるよね。", "うん、名前のつかない気持ちだね。", "そっか、なんだかすっきりしないんだね。", "モヤモヤも、あなたの大切なサインだよ。", "無理に言葉にしなくて大丈夫だよ。", "よく来てくれたね。そのままでいいんだよ。"],
+              body: ["セルフラワーで、今の自分をそっと見つめてみない？", "庭のお花みたいに、気持ちも少しずつ開いていくよ。", "温かいお茶でも飲みながら、ゆっくりね。", "答えを急がなくて大丈夫だよ。", "モヤモヤの向こうに、小さな本音が隠れているかもね。"],
+              card: ["モヤモヤも、あなたの大切なサイン。", "答えを急がなくて大丈夫。", "気持ちは、少しずつ開いていくよ。", "そのままの自分で、ここにいていいよ。", "小さな本音に、耳を澄ませてみてね。", "霧の向こうにも、光はあるよ。"] },
+            { name: "元気いっぱい", color: "#e76f51", roomLabel: "ポピュラー音楽のお部屋へ", roomUrl: "https://selfeelshinjuku.github.io/selfeel-pops/",
+              open: ["わあ、元気いっぱいだね！", "いいね、その笑顔が見えるみたいだよ。", "元気な日は、一緒に楽しもう。", "やったね、今日はいい日になりそうだね。", "その元気、分けてもらっちゃったよ。", "うれしい気持ち、ありがとう。"],
+              body: ["ポピュラー音楽のお部屋で、歌って踊ろう。", "総選挙の投票も、よかったらどうぞ。", "元気な日は、新しい曲との出会いも楽しいね。", "屋根裏ロフトが、にぎやかになりそうだね。", "その勢いで、素敵な一日をどうぞ。"],
+              card: ["元気な日は、歌って踊ろう。", "笑顔は、まわりにも伝わるよ。", "今日の元気、大切に使ってね。", "楽しい気持ち、ありがとう。", "元気いっぱいのあなたが、まぶしいよ。", "いい一日になりますように。"] },
+            { name: "なんとなく不安", color: "#5e548e", roomLabel: "自然の音のお部屋へ", roomUrl: "https://selfeelshinjuku.github.io/selfeel-music/",
+              open: ["理由がなくても、不安な日はあるよね。", "うんうん、なんとなく落ち着かないんだね。", "不安な気持ち、置いていっていいんだよ。", "そっか、心がそわそわしているんだね。", "無理に消そうとしなくて大丈夫だよ。", "よく来てくれたね。ぼくたちはここにいるよ。"],
+              body: ["自然の音を小さく流してみてね。", "温かいものを飲んで、ほっと一息どうぞ。", "深呼吸で、ゆっくり吐くほうを長くしてみてね。", "今夜は、安心できる音に包まれてね。", "不安な日も、ひとりじゃないからね。"],
+              card: ["不安な日も、ひとりじゃないよ。", "心配な気持ちも、大切なあなたの一部。", "ゆっくり呼吸して、今に戻ってきてね。", "安心は、小さなところから育つよ。", "ぼくたちは、いつもあなたの横にいるよ。", "今日を過ごせたこと、それで十分だよ。"] },
+            { name: "誰かと話したい", color: "#ef8fb5", roomLabel: "つぶやきのお部屋へ", roomUrl: "#floor2",
+              open: ["ここにいるよ。話したい気持ち、大切だね。", "うんうん、誰かとつながりたい日だね。", "よく来てくれたね。ひとりじゃないよ。", "話したいときは、ここに寄ってね。", "その気持ち、ちゃんと受け取ったよ。", "ぼくとむせちゃんが、そばにいるよ。"],
+              body: ["つぶやきのお部屋で、ふたりの日常をのぞいてみてね。", "小さな言葉でも、心は温かくなるよ。", "今日の出来事、そっと置いていってね。", "つながりは、小さな挨拶から始まるよ。", "いつでも、ここで待っているからね。"],
+              card: ["話したい気持ち、大切にしてね。", "ひとりじゃないよ。ここにいるよ。", "小さな言葉が、心を温めるよ。", "つながりは、挨拶から始まるね。", "あなたの声、ちゃんと届いているよ。", "いつでも寄っていってね。"] }
+          ];
+
+          var SEASON_WORD = {
+            spring: ["桜の季節だね。", "春の風が、気持ちいいね。", "新しい芽が、顔を出す季節だね。"],
+            summer: ["夏の光が、まぶしい季節だね。", "水分補給も、忘れずにね。", "夕方の風が、気持ちいい季節だね。"],
+            autumn: ["秋の空は、高くて気持ちいいね。", "実りの季節だね。", "温かい飲み物が、おいしい季節だね。"],
+            winter: ["寒い日は、温かくしてね。", "冬の空気は、澄んでいて気持ちいいね。", "温かいお部屋で、ゆっくりね。"]
+          };
+          var FLOWERS = {
+            spring: { name: "桜", petal: "#f7b8c9", petal2: "#fde3ec", center: "#f2c14e" },
+            summer: { name: "ひまわり", petal: "#f7b500", petal2: "#ffd23e", center: "#8a5a2b" },
+            autumn: { name: "コスモス", petal: "#e88bb0", petal2: "#f7c9da", center: "#f2c14e" },
+            winter: { name: "椿", petal: "#d94f5c", petal2: "#ef8a94", center: "#f7d154" }
+          };
+          var STAGES = ["芽", "双葉", "つぼみ", "お花", "満開"];
+          function stageOf(cycle) {
+            if (cycle <= 1) return 0;
+            if (cycle <= 3) return 1;
+            if (cycle <= 6) return 2;
+            if (cycle <= 9) return 3;
+            return 4;
+          }
+          function seasonOf(d) {
+            var m = d.getMonth() + 1;
+            if (m >= 3 && m <= 5) return "spring";
+            if (m >= 6 && m <= 8) return "summer";
+            if (m >= 9 && m <= 11) return "autumn";
+            return "winter";
+          }
+          function todayStr(d) {
+            return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+          }
+
+          function loadState() {
+            try {
+              var raw = localStorage.getItem(LS_KEY);
+              if (raw) { var s = JSON.parse(raw); if (s && typeof s.total === "number") return s; }
+            } catch (e) {}
+            return { total: 0, cycle: 0, lastDate: "", lastMood: "", lastMsg: -1, flowerSeason: seasonOf(new Date()), collection: [] };
+          }
+          function saveState(s) {
+            try { localStorage.setItem(LS_KEY, JSON.stringify(s)); } catch (e) {}
+          }
+
+          function flowerSVG(season, stage) {
+            var f = FLOWERS[season] || FLOWERS.winter;
+            var stemH = [34, 52, 74, 92, 100][stage];
+            var topY = 168 - stemH;
+            var s = '<svg viewBox="0 0 220 190" role="img" aria-label="庭のお花">';
+            s += '<ellipse cx="110" cy="176" rx="86" ry="12" fill="#bfe3c2"/>';
+            s += '<ellipse cx="110" cy="172" rx="58" ry="9" fill="#8a6a4f"/>';
+            s += '<path d="M110 172 C 106 ' + (172 - stemH / 2) + ', 114 ' + (topY + 18) + ', 110 ' + topY + '" stroke="#43a06b" stroke-width="6" fill="none" stroke-linecap="round"/>';
+            if (stage >= 1) {
+              s += '<path d="M110 ' + (topY + 34) + ' C 88 ' + (topY + 22) + ', 74 ' + (topY + 30) + ', 70 ' + (topY + 44) + ' C 86 ' + (topY + 52) + ', 104 ' + (topY + 48) + ', 110 ' + (topY + 34) + ' Z" fill="#5cb87e"/>';
+              s += '<path d="M110 ' + (topY + 44) + ' C 132 ' + (topY + 32) + ', 146 ' + (topY + 40) + ', 150 ' + (topY + 54) + ' C 134 ' + (topY + 62) + ', 116 ' + (topY + 58) + ', 110 ' + (topY + 44) + ' Z" fill="#43a06b"/>';
+            }
+            if (stage === 0) {
+              s += '<path d="M110 ' + topY + ' C 100 ' + (topY - 14) + ', 92 ' + (topY - 16) + ', 86 ' + (topY - 10) + ' C 94 ' + (topY + 2) + ', 104 ' + (topY + 4) + ', 110 ' + topY + ' Z" fill="#7ed491"/>';
+              s += '<path d="M110 ' + topY + ' C 120 ' + (topY - 14) + ', 128 ' + (topY - 16) + ', 134 ' + (topY - 10) + ' C 126 ' + (topY + 2) + ', 116 ' + (topY + 4) + ', 110 ' + topY + ' Z" fill="#5cb87e"/>';
+            } else if (stage === 2) {
+              s += '<path d="M110 ' + (topY - 30) + ' C 126 ' + (topY - 12) + ', 124 ' + (topY + 8) + ', 110 ' + (topY + 12) + ' C 96 ' + (topY + 8) + ', 94 ' + (topY - 12) + ', 110 ' + (topY - 30) + ' Z" fill="' + f.petal + '"/>';
+              s += '<path d="M110 ' + (topY - 30) + ' C 116 ' + (topY - 14) + ', 116 ' + (topY + 2) + ', 110 ' + (topY + 12) + ' C 104 ' + (topY + 2) + ', 104 ' + (topY - 14) + ', 110 ' + (topY - 30) + ' Z" fill="' + f.petal2 + '"/>';
+            } else if (stage >= 3) {
+              var n = stage === 4 ? 8 : 6, r = stage === 4 ? 27 : 21, cy = topY - 14;
+              for (var i = 0; i < n; i++) {
+                var a = (Math.PI * 2 * i) / n - Math.PI / 2;
+                var px = 110 + Math.cos(a) * r, py = cy + Math.sin(a) * r;
+                s += '<ellipse cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" rx="' + (r * 0.72) + '" ry="' + (r * 0.5) + '" fill="' + (i % 2 ? f.petal2 : f.petal) + '" transform="rotate(' + (a * 180 / Math.PI) + ' ' + px.toFixed(1) + ' ' + py.toFixed(1) + ')"/>';
+              }
+              s += '<circle cx="110" cy="' + cy + '" r="' + (stage === 4 ? 15 : 12) + '" fill="' + f.center + '"/>';
+              if (stage === 4) {
+                s += '<circle cx="58" cy="52" r="4" fill="#ffb703"/><circle cx="166" cy="42" r="4" fill="#f2609e"/><circle cx="180" cy="86" r="3.5" fill="#17a398"/><circle cx="42" cy="96" r="3.5" fill="#7c6bd9"/>';
+              }
+            }
+            s += "</svg>";
+            return s;
+          }
+
+          function sendEvent(kind, target) {
+            try {
+              var body = JSON.stringify({ type: "event", page: "side-u", kind: kind, target: target || "" });
+              if (navigator.sendBeacon) {
+                navigator.sendBeacon(RT_URL, new Blob([body], { type: "text/plain" }));
+              } else {
+                fetch(RT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: body }).catch(function () {});
+              }
+            } catch (e) {}
+          }
+
+          var $ = function (id) { return document.getElementById(id); };
+          var card = $("ckCard");
+          if (!card) return;
+          var state = loadState();
+          var now = new Date();
+          var hour = now.getHours();
+          $("ckGreetTime").textContent = hour >= 5 && hour < 11 ? "おはようございます。" : (hour >= 11 && hour < 18 ? "こんにちは。" : "こんばんは。");
+          if (state.lastDate === todayStr(now) && state.total > 0) {
+            $("ckGreetSub").textContent = "今日はもう、お花に水をあげたよ。気分が変わったら、また教えてね。";
+          }
+
+          function show(step) {
+            ["ckStepGreet", "ckStepMood", "ckStepResult"].forEach(function (id) {
+              $(id).classList.toggle("ck-hidden", id !== step);
+            });
+          }
+          function fold() {
+            $("ckMain").classList.add("ck-hidden");
+            $("ckReopen").classList.remove("ck-hidden");
+            card.classList.add("ck-folded");
+            var target = document.getElementById("loft");
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          $("ckNo").addEventListener("click", fold);
+          $("ckMoodBack").addEventListener("click", fold);
+          $("ckReopen").addEventListener("click", function () {
+            $("ckMain").classList.remove("ck-hidden");
+            $("ckReopen").classList.add("ck-hidden");
+            card.classList.remove("ck-folded");
+            show("ckStepGreet");
+          });
+          $("ckYes").addEventListener("click", function () { show("ckStepMood"); });
+          $("ckChangeMood").addEventListener("click", function () { show("ckStepMood"); });
+
+          var moodBox = $("ckMoods");
+          MOODS.forEach(function (mood, mi) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "ck-mood";
+            b.textContent = mood.name;
+            b.style.borderColor = mood.color;
+            b.addEventListener("click", function () { checkin(mi); });
+            moodBox.appendChild(b);
+          });
+
+          var currentCard = null;
+          function checkin(mi) {
+            var mood = MOODS[mi];
+            var d = new Date();
+            var today = todayStr(d);
+            var already = state.lastDate === today;
+            var bloomed = false;
+            if (!already) {
+              if (state.cycle >= 10) { state.cycle = 0; state.flowerSeason = seasonOf(d); }
+              state.total += 1;
+              state.cycle += 1;
+              state.lastDate = today;
+              if (state.cycle >= 10) {
+                bloomed = true;
+                state.collection = state.collection || [];
+                state.collection.push({ flower: FLOWERS[state.flowerSeason].name, date: today });
+              }
+            }
+            state.lastMood = mood.name;
+
+            var idx;
+            do { idx = Math.floor(Math.random() * 30); } while (idx === state.lastMsg && mood.open.length * mood.body.length > 1);
+            state.lastMsg = idx;
+            saveState(state);
+
+            var msg = mood.open[idx % 6] + mood.body[Math.floor(idx / 6) % 5];
+            if (Math.random() < 0.35) {
+              var words = SEASON_WORD[seasonOf(d)];
+              msg += words[Math.floor(Math.random() * words.length)];
+            }
+            var stage = stageOf(state.cycle);
+            var flower = FLOWERS[state.flowerSeason];
+            var svg = flowerSVG(state.flowerSeason, stage);
+            $("ckGarden").innerHTML = svg;
+            $("ckFlowerLabel").textContent = "庭の" + flower.name + " ・ " + STAGES[stage] + "（" + state.cycle + "日目）";
+            var coll = state.collection || [];
+            $("ckCollection").textContent = coll.length
+              ? "これまでに咲いたお花：" + coll.map(function (c) { return c.flower; }).join("、")
+              : "";
+            $("ckWaterNote").textContent = already
+              ? "今日はもう水をあげたよ。お花は、ゆっくり育っているからね。"
+              : (bloomed ? "満開だよ！大切に育ててくれて、ありがとう。" : "水をあげました。お花が少し育ったよ。");
+            $("ckMsgText").textContent = msg;
+            var room = $("ckRoomBtn");
+            room.textContent = mood.roomLabel + " →";
+            room.setAttribute("href", mood.roomUrl);
+            if (mood.roomUrl.charAt(0) === "#") { room.removeAttribute("target"); }
+            else { room.setAttribute("target", "_blank"); room.setAttribute("rel", "noopener"); }
+
+            var cardMsg = mood.card[Math.floor(Math.random() * mood.card.length)];
+            var dateLabel = d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
+            $("ckTcFlower").innerHTML = svg;
+            $("ckTcMsg").textContent = cardMsg;
+            $("ckTcMeta").textContent = dateLabel + " ・ 庭の" + flower.name + "は" + STAGES[stage] + "（" + state.cycle + "日目）";
+            currentCard = { msg: cardMsg, dateLabel: dateLabel, flower: flower, stage: stage, cycle: state.cycle, season: state.flowerSeason };
+
+            var shareText = "SIDE-Uの玄関でチェックイン。「" + cardMsg + "」庭の" + flower.name + "は" + STAGES[stage] + "だよ。";
+            $("ckLineBtn").href = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(SITE_URL) + "&text=" + encodeURIComponent(shareText);
+            $("ckXBtn").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent(SITE_URL);
+
+            sendEvent("checkin", mood.name);
+            show("ckStepResult");
+            card.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+
+          $("ckSaveBtn").addEventListener("click", function () {
+            if (!currentCard) return;
+            try {
+              var cv = document.createElement("canvas");
+              cv.width = 900; cv.height = 1200;
+              var ctx = cv.getContext("2d");
+              var grad = ctx.createLinearGradient(0, 0, 0, 1200);
+              grad.addColorStop(0, "#fff8ec"); grad.addColorStop(1, "#e3f4e9");
+              ctx.fillStyle = grad; ctx.fillRect(0, 0, 900, 1200);
+              ctx.strokeStyle = "#ffb703"; ctx.lineWidth = 10;
+              ctx.strokeRect(28, 28, 844, 1144);
+              ctx.textAlign = "center"; ctx.fillStyle = "#b07a4a";
+              ctx.font = "700 34px sans-serif";
+              ctx.fillText("S I D E - U ・ 今日のカード", 450, 110);
+              /* 花 */
+              var f = currentCard.flower, stage = currentCard.stage;
+              ctx.strokeStyle = "#43a06b"; ctx.lineWidth = 14; ctx.lineCap = "round";
+              ctx.beginPath(); ctx.moveTo(450, 760); ctx.quadraticCurveTo(430, 600, 450, 470); ctx.stroke();
+              ctx.fillStyle = "#5cb87e";
+              ctx.beginPath(); ctx.ellipse(380, 620, 74, 34, -0.6, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.ellipse(522, 660, 74, 34, 0.6, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = "#8a6a4f";
+              ctx.beginPath(); ctx.ellipse(450, 772, 170, 30, 0, 0, Math.PI * 2); ctx.fill();
+              if (stage >= 3) {
+                var n = stage === 4 ? 8 : 6;
+                for (var i = 0; i < n; i++) {
+                  var a = (Math.PI * 2 * i) / n - Math.PI / 2;
+                  ctx.fillStyle = i % 2 ? f.petal2 : f.petal;
+                  ctx.beginPath();
+                  ctx.ellipse(450 + Math.cos(a) * 92, 400 + Math.sin(a) * 92, 78, 52, a, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+                ctx.fillStyle = f.center;
+                ctx.beginPath(); ctx.arc(450, 400, 52, 0, Math.PI * 2); ctx.fill();
+              } else if (stage === 2) {
+                ctx.fillStyle = f.petal;
+                ctx.beginPath(); ctx.ellipse(450, 400, 66, 96, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = f.petal2;
+                ctx.beginPath(); ctx.ellipse(450, 400, 34, 96, 0, 0, Math.PI * 2); ctx.fill();
+              } else {
+                ctx.fillStyle = "#7ed491";
+                ctx.beginPath(); ctx.ellipse(402, 428, 62, 30, -0.7, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.ellipse(498, 428, 62, 30, 0.7, 0, Math.PI * 2); ctx.fill();
+              }
+              ctx.fillStyle = "#4a3428";
+              ctx.font = "800 52px sans-serif";
+              var msg = currentCard.msg;
+              var lines = [], line = "";
+              for (var j = 0; j < msg.length; j++) {
+                line += msg[j];
+                if (ctx.measureText(line).width > 720) { lines.push(line); line = ""; }
+              }
+              if (line) lines.push(line);
+              lines.forEach(function (l, k) { ctx.fillText(l, 450, 880 + k * 72); });
+              ctx.font = "500 36px sans-serif"; ctx.fillStyle = "#8a6a55";
+              ctx.fillText(currentCard.dateLabel + " ・ 庭の" + f.name + "は" + STAGES[stage] + "（" + currentCard.cycle + "日目）", 450, 880 + lines.length * 72 + 30);
+              ctx.font = "500 32px sans-serif";
+              ctx.fillText("ミニふじくん／コンシェルジュ ・ むせちゃん／アシスタント", 450, 1120);
+              var a2 = document.createElement("a");
+              a2.download = "side-u-card.png";
+              a2.href = cv.toDataURL("image/png");
+              document.body.appendChild(a2); a2.click(); document.body.removeChild(a2);
+            } catch (e) {}
+          });
+
+          window.sideuCheckin = { state: function () { return state; }, stageOf: stageOf, moods: MOODS };
+        })();
+        </script>
+
         <p class="house-note">この下に、各お部屋のくわしい案内が続いています。<br />上から順に、のぞいていってください。</p>
       </section>
 
@@ -1037,7 +1531,8 @@
             <button class="filter-btn" type="button" data-filter="assist" aria-pressed="false">むせちゃん</button>
           </div>
 
-          <div class="feed" id="feed">
+          <p class="scroll-hint">枠の中をスクロールすると、過去のつぶやきが見られます ↓</p>
+          <div class="feed scroll-box" id="feed" tabindex="0" aria-label="つぶやき一覧（枠内スクロール）">
             <article class="post host" data-who="host">
               <img class="avatar" src="fujikun.jpg" alt="" width="108" height="108" />
               <div>
@@ -1138,9 +1633,56 @@
             <div class="root r3">勇気づけたい<small>背中をそっと押す言葉を</small></div>
             <div class="root r4">労いたい<small>頑張るあなたへ</small></div>
           </div>
+
+          <div class="mascots">
+            <h4>セルフィール新宿を支える仲間たち</h4>
+            <figure id="mascotsFig">
+              <img src="mascots.jpg" alt="ミニふじくん、むせちゃん、AI部長、ジェムくんの4人" loading="lazy" onerror="document.getElementById('mascotsFig').style.display='none'" />
+            </figure>
+            <p>
+              この家は、藤永ひとりで作っているのではありません。<br />
+              小さな仲間たちが、それぞれの得意なことで支えてくれています。
+            </p>
+            <div class="mascot-list">
+              <div class="mascot m1">
+                <span class="m-name">ミニふじくん</span><span class="m-role">コンシェルジュ</span>
+                <p>
+                  この家のお世話係です。<br />
+                  玄関でお迎えして、気分に合うお部屋へご案内します。<br />
+                  占いもできます。
+                </p>
+              </div>
+              <div class="mascot m2">
+                <span class="m-name">むせちゃん</span><span class="m-role">アシスタント</span>
+                <p>
+                  ミニふじくんの相棒です。<br />
+                  つぶやき担当で、家のあれこれをゆるくお届けします。
+                </p>
+              </div>
+              <div class="mascot m3">
+                <span class="m-name">AI部長</span><span class="m-role">チーフアドバイザー</span>
+                <p>
+                  頼れる相談役です。<br />
+                  困ったときは、まず部長に聞いてみます。
+                </p>
+              </div>
+              <div class="mascot m4">
+                <span class="m-name">ジェムくん</span><span class="m-role">ミュージックコンポーザー</span>
+                <p>
+                  音楽づくりの相棒です。<br />
+                  ヒーリング音楽も、ポピュラー音楽も、<br />
+                  ジェムくんと一緒に作っています。
+                </p>
+              </div>
+            </div>
+            <p style="margin-top: 28px;">
+              仲間たちと一緒に、今日もあなたの横にいます。
+            </p>
+          </div>
         </div>
 
-        <article class="blog-card">
+        <p class="scroll-hint">ミニブログは枠の中をスクロールして読めます ↓</p>
+        <article class="blog-card scroll-box blog-scroll" tabindex="0" aria-label="ミニブログ（枠内スクロール）">
           <div class="from">
             <img src="fujikun.jpg" alt="" width="104" height="104" />
             <div>
