@@ -808,7 +808,64 @@
         .h-stars i, .house.xmas .h-lights, .h-fx i { animation: none; }
         .h-fx i { display: none; }
       }
-    </style>
+    
+      /* treasure hunt & stamp */
+      .room-block,.garden-card{position:relative}
+      .treasure-spark{position:absolute;right:10px;top:10px;z-index:3;background:none;border:none;font-size:28px;cursor:pointer;animation:twinkle 1.6s ease-in-out infinite;padding:12px;min-width:52px;min-height:52px}
+      @keyframes twinkle{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+      .treasure-card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:46px;margin-bottom:36px;text-align:center}
+      .treasure-card p{margin:0 0 22px;line-height:1.9}
+      .treasure-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0;font-size:24px}
+      .treasure-grid span{width:44px;height:44px;display:grid;place-items:center;background:var(--bg-band);border-radius:14px}
+      .treasure-grid span.empty{opacity:.35}
+      .coupon{border:3px dashed var(--coral);border-radius:20px;padding:26px;margin:24px 0;background:#fff8ec}
+      .coupon .code{font-size:1.4rem;font-weight:900;letter-spacing:.08em}
+      .stamp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:420px;margin:20px auto}
+      .stamp-grid span{aspect-ratio:1;display:grid;place-items:center;border:2px dashed var(--line);border-radius:50%;overflow:hidden}
+      .stamp-grid img{width:100%;height:100%;object-fit:cover}
+      .stamp-btn{background:var(--coral);color:#fff;border:none;border-radius:999px;padding:14px 34px;font-weight:900;font-size:1rem;cursor:pointer}
+      .stamp-btn:disabled{opacity:.5;cursor:default}
+      @media (max-width:640px){.treasure-card{padding:34px 20px}.guide-detail{padding:30px 20px}.guide-modal{padding:34px 22px 26px}}
+      .treasure-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:10000;background:#fff8ec;color:var(--ink);border:2.5px solid var(--sunny);border-radius:999px;padding:14px 28px;font-weight:900;font-size:1.02rem;box-shadow:0 12px 30px rgba(180,120,30,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:92vw;text-align:center;line-height:1.7}
+      .treasure-toast.show{opacity:1;transform:translate(-50%,0)}
+      @media (prefers-reduced-motion: reduce){.treasure-toast{transition:none}}
+
+      /* game guide buttons & modal */
+      .guide-btns{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:8px auto 10px}
+      @media (max-width:640px){.guide-btns{grid-template-columns:1fr}}
+      .guide-btn{display:block;width:100%;text-align:center;font:inherit;cursor:pointer;border-radius:28px;padding:30px 20px 26px;border:3px solid var(--line);box-shadow:var(--shadow);color:var(--ink);-webkit-tap-highlight-color:transparent;transition:transform .15s}
+      .guide-btn:active{transform:scale(.97)}
+      .guide-btn-treasure{background:linear-gradient(160deg,#fff3d1,#ffe3a3 55%,#ffd98a)}
+      .guide-btn-stamp{background:linear-gradient(160deg,#ffe9f3,#ffd6e8 55%,#ffc2dd)}
+      .guide-illust{font-size:52px;line-height:1.25;letter-spacing:6px;display:block}
+      .guide-btn .guide-title{display:block;font-size:1.45rem;font-weight:900;line-height:1.6;margin-top:12px}
+      .guide-btn .guide-sub{display:block;font-size:.95rem;font-weight:700;color:var(--ink-soft);line-height:1.9;margin-top:8px}
+      .guide-btn .guide-open{display:inline-block;margin-top:14px;background:var(--surface);border-radius:999px;padding:8px 22px;font-weight:900;font-size:.92rem}
+      .guide-detail{max-width:760px;margin:0 auto 18px;background:var(--surface);border:2.5px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:34px 28px;text-align:center}
+      .guide-detail[hidden]{display:none}
+      .guide-detail h3{font-size:1.3rem;margin:0 0 18px}
+      .guide-detail p{margin:0 0 20px;line-height:2}
+      .guide-detail .guide-prize{font-weight:900;color:var(--coral-deep);font-size:1.08rem}
+      .guide-go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 30px;border-radius:999px;background:var(--coral);color:#fff;font-weight:900;text-decoration:none;box-shadow:0 8px 20px rgba(232,80,47,.28)}
+      .guide-modal-overlay{position:fixed;inset:0;background:rgba(51,40,32,.55);z-index:9999;display:none;align-items:center;justify-content:center;padding:18px}
+      .guide-modal-overlay.open{display:flex}
+      .guide-modal{background:#fffaf3;color:var(--ink);border-radius:30px;max-width:560px;width:100%;max-height:88dvh;overflow-y:auto;padding:38px 30px 30px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative}
+      .guide-modal h2{font-size:1.5rem;line-height:1.7;margin:0 0 10px}
+      .guide-modal .gm-illust{font-size:46px;letter-spacing:6px;line-height:1.3}
+      .guide-modal h3{font-size:1.18rem;margin:26px 0 12px}
+      .guide-modal p{margin:0 0 16px;line-height:2}
+      .guide-modal .gm-prize{font-weight:900;color:var(--coral-deep)}
+      .guide-modal-close-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);font-size:20px;font-weight:900;cursor:pointer;color:var(--ink-soft)}
+      .guide-modal-close{display:block;width:100%;min-height:56px;border:none;border-radius:999px;background:var(--coral);color:#fff;font:inherit;font-size:1.05rem;font-weight:900;cursor:pointer;margin-top:24px;box-shadow:0 8px 20px rgba(232,80,47,.28)}
+      .guide-hide-label{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;font-size:.95rem;font-weight:700;color:var(--ink-soft);cursor:pointer;line-height:1.8}
+      .guide-hide-label input{width:22px;height:22px;flex:none}
+      .guide-fab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:998;width:54px;height:54px;border-radius:50%;border:2px solid #f0c46b;background:linear-gradient(160deg,#fff3d1,#ffd98a);font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(180,120,30,.35);padding:0;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+      .guide-fab:active{transform:scale(.94)}
+      .guide-fab .guide-fab-dot{position:absolute;top:1px;right:1px;width:14px;height:14px;border-radius:50%;background:#e8502f;border:2.5px solid #fffaf3}
+      .guide-fab .guide-fab-dot[hidden]{display:none}
+      @media (prefers-reduced-motion: reduce){.guide-fab{transition:none}}
+
+</style>
   </head>
   <body>
     <!-- ======= HERO ======= -->
@@ -1374,6 +1431,8 @@
         <p class="house-note">この下に、各お部屋のくわしい案内が続いています。<br />上から順に、のぞいていってください。</p>
       </section>
 
+
+
       <!-- ======= LOFT: POPULAR MUSIC ======= -->
       <section id="loft">
         <div class="sec-head">
@@ -1382,7 +1441,7 @@
         </div>
         <p class="sec-sub">家いちばん上の、秘密基地みたいな場所。藤永の趣味の音楽がしまってあります。</p>
 
-        <div class="room-block">
+        <div class="room-block" id="room-pops">
           <div class="room-head">
             <div class="icon ic-sunny" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.85"/><path d="M15.5 4.15a3.5 3.5 0 0 1 0 6.7"/></svg>
@@ -1606,7 +1665,7 @@
         </div>
         <p class="sec-sub">みんなが集まる、家の真ん中。藤永のミニブログと、この場所のことを置いています。</p>
 
-        <div class="room-block">
+        <div class="room-block" id="room-living">
           <div class="room-head">
             <div class="icon ic-coral" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg>
@@ -1730,7 +1789,7 @@
         </div>
         <p class="sec-sub">家の外の、開けた場所。風と光の中で、今の自分を眺める時間です。</p>
 
-        <div class="garden-card">
+        <div class="garden-card" id="room-garden">
           <div class="icon">
             <img loading="lazy" src="selflower-flower.jpg" alt="セルフラワーのカラフルなお花" width="128" height="128" />
           </div>
@@ -1748,7 +1807,113 @@
           <a class="go-btn gb-leaf" href="https://selfeelshinjuku.github.io/selflower-05.5/index.html/" target="_blank" rel="noopener">ガーデンへ出る →</a>
         </div>
       </section>
+
+      <!-- ======= GAME GUIDE ======= -->
+      <section id="game-guide">
+        <div class="sec-head">
+          <div class="floor-no ic-sunny" aria-hidden="true">遊</div>
+          <h2>宝探しと、訪問スタンプ</h2>
+        </div>
+        <p class="sec-sub">SIDE-Uに来るたび、ちょっと楽しいことがあります。<br />気になる方をタップしてみてください。</p>
+        <div class="guide-btns">
+          <button class="guide-btn guide-btn-treasure" id="guideBtnTreasure" type="button" aria-expanded="false" aria-controls="guideDetailTreasure">
+            <span class="guide-illust" aria-hidden="true">✨💎✨</span>
+            <span class="guide-title">宝探しゲーム</span>
+            <span class="guide-sub">お部屋に隠れた宝を、<br />毎日3つまで集めよう。</span>
+            <span class="guide-open">くわしく見る ▼</span>
+          </button>
+          <button class="guide-btn guide-btn-stamp" id="guideBtnStamp" type="button" aria-expanded="false" aria-controls="guideDetailStamp">
+            <span class="guide-illust" aria-hidden="true">🌸😊🌸</span>
+            <span class="guide-title">訪問スタンプカード</span>
+            <span class="guide-sub">来るたびに、<br />ミニふじくんのスタンプを押そう。</span>
+            <span class="guide-open">くわしく見る ▼</span>
+          </button>
+        </div>
+        <div class="guide-detail" id="guideDetailTreasure" hidden>
+          <h3>✨ 宝探しゲーム ✨</h3>
+          <p>毎日、3つのお部屋に<br />宝がひとつずつ隠れています。</p>
+          <p>キラキラを見つけたら、<br />タップしてみてください。</p>
+          <p>宝は、1日3つまで集められます。</p>
+          <p>隠し場所は、毎晩12時に変わります。</p>
+          <p>30個集めると、コンプリートです。</p>
+          <p class="guide-prize">コンプリート特典は、<br />施術コース500円割引クーポンです。</p>
+          <p>クーポンの画面をスクリーンショットして、<br />次回のサロン利用時にお見せください。</p>
+          <p>有効期限は、発行から2か月です。</p>
+          <p>集めた宝も1ヶ月で、煙になって消えちゃうよ〜<br />早くコンプリートして、割引クーポンをGETしてね！</p>
+          <a class="guide-go" href="#treasure">宝コレクションを見る →</a>
+        </div>
+        <div class="guide-detail" id="guideDetailStamp" hidden>
+          <h3>🌸 訪問スタンプカード 🌸</h3>
+          <p>SIDE-Uに来てくれた日に、<br />スタンプを押してください。</p>
+          <p>スタンプは、毎日押せます。</p>
+          <p>ミニふじくんの顔が、<br />ひとつずつ増えていきます。</p>
+          <p>10個たまると、<br />一輪の花が咲き誇ります🌸</p>
+          <p class="guide-prize">その特典は、500円クーポンです。</p>
+          <p>クーポンの画面をスクリーンショットして、<br />次回のサロン利用時にお見せください。</p>
+          <p>有効期限は、発行から2か月です。</p>
+          <a class="guide-go" href="#stampCard">スタンプカードへ →</a>
+        </div>
+      </section>
+
+      <section id="treasure">
+        <div class="sec-head">
+          <div class="floor-no ic-sunny" aria-hidden="true">宝</div>
+          <h2>コレクションとスタンプカード</h2>
+        </div>
+        <p class="sec-sub">毎日、3つのお部屋に宝がひとつずつ隠れています。</p>
+        <div class="treasure-card">
+          <h3>今月の宝コレクション</h3>
+          <p>宝は、1日3つまで集められます。</p>
+          <p>30個集めると、コンプリートです。</p>
+          <p>隠し場所は、毎晩12時に変わります。</p>
+          <p>集めた宝も1ヶ月で、煙になって消えちゃうよ〜<br />早くコンプリートして、割引クーポンをGETしてね！</p>
+          <p id="treasureStatus"></p>
+          <div class="treasure-grid" id="treasureGrid"></div>
+          <div id="treasureCoupon"></div>
+        </div>
+        <div class="treasure-card" id="stampCard">
+          <h3>訪問スタンプカード</h3>
+          <p>来てくれた日に、スタンプを押してください。</p>
+          <p>10個たまると、一輪の花が咲き誇ります🌸</p>
+          <div class="stamp-grid" id="stampGrid"></div>
+          <p id="stampStatus"></p>
+          <button class="stamp-btn" id="stampBtn" type="button">スタンプを押す</button>
+          <div id="stampCoupon"></div>
+        </div>
+      </section>
     </main>
+
+
+    <!-- ======= GAME GUIDE MODAL ======= -->
+    <div class="guide-modal-overlay" id="guideModalOverlay" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+      <div class="guide-modal">
+        <button class="guide-modal-close-x" id="guideModalCloseX" type="button" aria-label="案内を閉じる">×</button>
+        <div class="gm-illust" aria-hidden="true">✨💎🌸</div>
+        <h2 id="guideModalTitle">SIDE-Uで、<br />宝探しが始まりました。</h2>
+        <h3>✨ 宝探しゲーム</h3>
+        <p>毎日、3つのお部屋に<br />宝がひとつずつ隠れています。</p>
+        <p>キラキラを見つけたら、<br />タップしてみてください。</p>
+        <p>宝は、1日3つまで集められます。</p>
+        <p>30個集めると、コンプリートです。</p>
+        <p class="gm-prize">コンプリート特典は、<br />施術コース500円割引クーポンです。</p>
+        <p>クーポンの画面をスクリーンショットして、<br />次回のサロン利用時にお見せください。</p>
+        <p>有効期限は、発行から2か月です。</p>
+        <p>集めた宝も1ヶ月で、煙になって消えちゃうよ〜<br />早くコンプリートして、割引クーポンをGETしてね！</p>
+        <h3>🌸 訪問スタンプカード</h3>
+        <p>来てくれた日は、<br />スタンプを押してください。</p>
+        <p>スタンプは、毎日押せます。</p>
+        <p>10個たまると、<br />一輪の花が咲き誇ります🌸</p>
+        <p class="gm-prize">その特典は、500円クーポンです。</p>
+        <p>有効期限は、発行から2か月です。</p>
+        <p>左下の💎をタップすると、<br />この案内をいつでも表示できます。</p>
+        <p>宝とスタンプは、<br />このスマホ・ブラウザに保存されます。<br />いつも同じブラウザで開いてくださいね。</p>
+        <label class="guide-hide-label"><input type="checkbox" id="guideHideCheck" />今後は、この案内は表示しない</label>
+        <button class="guide-modal-close" id="guideModalClose" type="button">さっそく探しに行く</button>
+      </div>
+    </div>
+
+    <div class="treasure-toast" id="treasureToast" role="status" aria-live="polite"></div>
+    <button class="guide-fab" id="guideFab" type="button" aria-label="宝探しと訪問スタンプの案内を開く" aria-haspopup="dialog">💎<span class="guide-fab-dot" id="guideFabDot" hidden></span></button>
 
     <footer>
       <div class="wrap">
@@ -2170,5 +2335,158 @@ document.addEventListener("keydown", function (e) {
 
 })();
 </script>
-</body>
+
+    <script>
+    (function(){
+      var TREASURES=[["⭐","星"],["🌸","花"],["🔮","水晶"],["🎵","オルゴール"],["🐦","青い鳥"],["💎","宝石"],["🍀","四つ葉"],["🔔","鈴"]];
+      var ROOMS=["room-pops","room-hot","room-healing","room-uranai","room-tsubuyaki","room-living","room-garden"];
+      var COUPON_LABEL="施術コース500円割引クーポン"; /* 金額が決まったらここを差し替え */
+      var GOAL=30, PER_DAY=3;
+      function pad(n){return (n<10?"0":"")+n}
+      var now=new Date(), y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate();
+      var monthKey=y+"-"+pad(m), today=monthKey+"-"+pad(d);
+      function seedRand(seed){var x=seed;return function(){x=(x*1103515245+12345)%2147483648;return x/2147483648}}
+      var rand=seedRand(y*10000+m*100+d);
+      var shuffled=ROOMS.slice();
+      for(var i=shuffled.length-1;i>0;i--){var j=Math.floor(rand()*(i+1));var tmp=shuffled[i];shuffled[i]=shuffled[j];shuffled[j]=tmp}
+      var spots=shuffled.slice(0,PER_DAY).map(function(roomId){return{roomId:roomId,treasure:TREASURES[Math.floor(rand()*TREASURES.length)]}});
+      function load(k,def){try{var v=JSON.parse(localStorage.getItem(k));return v||def}catch(e){return def}}
+      function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+      var col=load("sideu-treasure-v1",{month:monthKey,items:[],days:{}});
+      if(col.month!==monthKey){col={month:monthKey,items:[],days:{}};save("sideu-treasure-v1",col)}
+      if(!Array.isArray(col.items)){ /* 旧形式（日付キー）から移行 */
+        var old=col.items||{},arr=[],legacy=0;
+        Object.keys(old).forEach(function(k){arr.push(old[k]);if(+k===d)legacy=1});
+        col={month:monthKey,items:arr,days:{}};
+        if(legacy)col.days[today]=["__legacy__"];
+        save("sideu-treasure-v1",col);
+      }
+      if(!col.days)col.days={};
+      var stamps=load("sideu-stamps-v1",{count:0,last:"",cards:0});
+      var tCoupon=load("sideu-treasure-coupon-v1",null);
+      function ensureTreasureCoupon(){
+        if(col.items.length>=GOAL && (!tCoupon || tCoupon.ym!==col.month)){
+          var cy=+col.month.slice(0,4), cm=+col.month.slice(5,7);
+          var exp=new Date(cy,cm+2,0);
+          tCoupon={ym:col.month,expY:exp.getFullYear(),expM:exp.getMonth()+1};
+          save("sideu-treasure-coupon-v1",tCoupon);
+        }
+      }
+      ensureTreasureCoupon();
+      function foundToday(){return (col.days[today]||[]).length}
+      function renderTreasure(){
+        var grid=document.getElementById("treasureGrid"),html="",got=col.items.length;
+        for(var i=0;i<GOAL;i++){var t=col.items[i];html+='<span class="'+(t?"":"empty")+'">'+(t?t[0]:"☆")+"</span>"}
+        grid.innerHTML=html;
+        var st=document.getElementById("treasureStatus"),ft=foundToday();
+        if(got>=GOAL)st.textContent="30個コンプリートしました！";
+        else if(ft>=PER_DAY)st.textContent="今日の宝は、3つとも見つけました。また明日、探しに来てください。";
+        else st.textContent="今日の宝は、3つのお部屋に隠れています。キラキラを探してみてください。";
+        st.innerHTML+="<br />今日 "+Math.min(ft,PER_DAY)+" / "+PER_DAY+" 個　今月 "+Math.min(got,GOAL)+" / "+GOAL+" 個";
+        var fabDot=document.getElementById("guideFabDot");
+        if(fabDot)fabDot.hidden=(ft>=PER_DAY||got>=GOAL);
+        var cp=document.getElementById("treasureCoupon");
+        if(tCoupon && (y<tCoupon.expY || (y===tCoupon.expY && m<=tCoupon.expM))){
+          cp.innerHTML='<div class="coupon"><p>🎉 コンプリート！</p><p>'+tCoupon.ym.slice(0,4)+"年"+(+tCoupon.ym.slice(5,7))+"月 "+COUPON_LABEL+'</p><p class="code">SIDEU-'+tCoupon.ym.replace("-","")+'</p><p>この画面をスクリーンショットして、<br />次回のサロン利用時にお見せください。</p><p>有効期限：'+tCoupon.expY+"年"+tCoupon.expM+"月末まで</p></div>";
+        }else cp.innerHTML="";
+      }
+      function renderStamps(){
+        var grid=document.getElementById("stampGrid"),html="";
+        for(var i=0;i<10;i++)html+="<span>"+(i<stamps.count?'<img src="fujikun.jpg" alt="ミニふじくんのスタンプ" />':"")+"</span>";
+        grid.innerHTML=html;
+        document.getElementById("stampStatus").textContent=stamps.count+" / 10 個";
+        var btn=document.getElementById("stampBtn");
+        if(stamps.last===today){btn.disabled=true;btn.textContent="今日のスタンプは押しました"}
+        else{btn.disabled=false;btn.textContent="スタンプを押す"}
+        var cp=document.getElementById("stampCoupon");
+        if(stamps.cards>0 && !stamps.coupon){ /* 旧形式: 有効期限を今月から2か月先の月末として付ける */
+          var lexp=new Date(y,m+2,0);
+          stamps.coupon={cards:stamps.cards,expY:lexp.getFullYear(),expM:lexp.getMonth()+1};
+          save("sideu-stamps-v1",stamps);
+        }
+        if(stamps.coupon && (y<stamps.coupon.expY || (y===stamps.coupon.expY && m<=stamps.coupon.expM))){
+          cp.innerHTML='<div class="coupon"><p>🌸 一輪の花が咲き誇りました！</p><p>500円クーポン</p><p class="code">SIDEU-STAMP-'+stamps.coupon.cards+'</p><p>この画面をスクリーンショットして、<br />次回のサロン利用時にお見せください。</p><p>有効期限：'+stamps.coupon.expY+"年"+stamps.coupon.expM+"月末まで</p></div>";
+        }else cp.innerHTML="";
+      }
+      var shown=0;
+      if(col.items.length<GOAL)spots.forEach(function(spot){
+        if((col.days[today]||[]).indexOf(spot.roomId)>=0)return;
+        if(foundToday()+shown>=PER_DAY)return;
+        shown++;
+        var room=document.getElementById(spot.roomId);
+        if(!room)return;
+        var b=document.createElement("button");
+        b.type="button";b.className="treasure-spark";b.textContent="✨";b.setAttribute("aria-label","キラキラ");
+        b.addEventListener("click",function(){
+          if(foundToday()>=PER_DAY)return;
+          if(!col.days[today])col.days[today]=[];
+          col.days[today].push(spot.roomId);
+          col.items.push(spot.treasure);
+          save("sideu-treasure-v1",col);ensureTreasureCoupon();b.remove();renderTreasure();
+          var toast=document.getElementById("treasureToast");
+          toast.textContent=spot.treasure[0]+" "+spot.treasure[1]+"を見つけました！（今日 "+foundToday()+" / "+PER_DAY+" 個）";
+          toast.classList.add("show");
+          clearTimeout(toast._t);toast._t=setTimeout(function(){toast.classList.remove("show")},3200);
+          if(col.items.length>=GOAL)document.getElementById("treasure").scrollIntoView({behavior:"smooth"});
+        });
+        room.appendChild(b);
+      });
+      document.getElementById("stampBtn").addEventListener("click",function(){
+        if(stamps.last===today)return;
+        stamps.last=today;
+        if(stamps.count>=10)stamps.count=1;else stamps.count++;
+        if(stamps.count>=10){stamps.cards++;var sexp=new Date(y,m+2,0);stamps.coupon={cards:stamps.cards,expY:sexp.getFullYear(),expM:sexp.getMonth()+1}}
+        save("sideu-stamps-v1",stamps);renderStamps();
+      });
+      renderTreasure();renderStamps();
+    })();
+    </script>
+
+    <script>
+    (function(){
+      var HIDE_KEY="sideu-guide-hide";
+      var overlay=document.getElementById("guideModalOverlay");
+      var check=document.getElementById("guideHideCheck");
+      function saveHide(){
+        try{
+          if(check.checked)localStorage.setItem(HIDE_KEY,"1");
+          else localStorage.removeItem(HIDE_KEY);
+        }catch(e){}
+      }
+      function closeModal(){
+        saveHide();
+        overlay.classList.remove("open");
+        document.body.style.overflow="";
+      }
+      document.getElementById("guideModalClose").addEventListener("click",closeModal);
+      document.getElementById("guideModalCloseX").addEventListener("click",closeModal);
+      check.addEventListener("change",saveHide);
+      overlay.addEventListener("click",function(e){if(e.target===overlay)closeModal()});
+      document.addEventListener("keydown",function(e){
+        if(e.key==="Escape"&&overlay.classList.contains("open"))closeModal();
+      });
+      var hide=false;
+      try{hide=localStorage.getItem(HIDE_KEY)==="1"}catch(e){}
+      check.checked=hide;
+      document.getElementById("guideFab").addEventListener("click",function(){
+        overlay.classList.add("open");
+        document.body.style.overflow="hidden";
+      });
+      if(!hide){
+        overlay.classList.add("open");
+        document.body.style.overflow="hidden";
+      }
+      [["guideBtnTreasure","guideDetailTreasure"],["guideBtnStamp","guideDetailStamp"]].forEach(function(pair){
+        var btn=document.getElementById(pair[0]),detail=document.getElementById(pair[1]);
+        btn.addEventListener("click",function(){
+          var open=detail.hidden;
+          detail.hidden=!open;
+          btn.setAttribute("aria-expanded",open?"true":"false");
+          btn.querySelector(".guide-open").textContent=open?"とじる ▲":"くわしく見る ▼";
+          if(open)detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+        });
+      });
+    })();
+    </script>
+  </body>
 </html>
