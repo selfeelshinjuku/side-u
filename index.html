@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="SIDE-U（サイドユー）は、セルフィール新宿の藤永が個人的にお届けする、小さなお家のような場所。屋根裏ロフトのポピュラー音楽、寝室のほっとスイッチとヒーリング音楽、占い、つぶやき、リビングのミニブログ、庭のセルフラワー。いつも、あなたの横に。" />
+    <meta name="description" content="SIDE-U（サイドユー）は、セルフィール新宿の藤永が個人的にお届けする、小さなお家のような場所。屋根裏ロフトのポピュラー音楽、寝室のほっとスイッチとヒーリング音楽、占い、音楽、ライブラリー、ご感想・サロンから・ご質問のラウンジ、庭のセルフラワー。いつも、あなたの横に。" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -451,6 +451,16 @@
       .h-garden2 .h-sub { font-weight: 800; color: var(--leaf-deep); }
       .h-garden2 svg { width: 30px; height: 30px; flex: none; color: var(--leaf-deep); }
       .house-note { text-align: center; color: var(--ink-soft); font-weight: 500; font-size: 0.92rem; margin: 30px 0 0; }
+      .h-links { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+      .h-link { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 6px 18px; border-radius: 999px; background: var(--surface); border: 2px solid var(--line); font-size: 0.86rem; font-weight: 900; text-decoration: none; color: var(--ink); }
+      .h-link.direct { background: var(--coral); border-color: var(--coral); color: #fff; }
+      .attic-card .h-links { margin-top: 9px; }
+      .h-room.c-entrance { background: var(--sunny-soft); }
+      .h-room.c-entrance .h-sub { color: var(--sunny-deep); }
+      .h-garden2 { flex-wrap: wrap; }
+      .h-garden2 .h-links { width: 100%; margin-top: 4px; }
+      .room-guide-toggle { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 560px; min-height: 58px; margin: 22px auto 0; padding: 12px 24px; border-radius: 999px; border: 2.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 1rem; font-weight: 900; cursor: pointer; box-shadow: var(--shadow); }
+      #roomGuide[hidden] { display: none; }
 
       /* ---------- roots (living room) ---------- */
       .roots {
@@ -878,26 +888,10 @@
           ひとりの人としてお届けする、小さなお家のような場所です。
         </p>
         <p class="hero-lead" style="margin-top: 12px;">
-          占い、音楽、短いつぶやき、個人的な感想まで。<br />
+          占い、音楽、ご感想やご質問、サロンからの短いおしゃべりまで。<br />
           施術の時間を飛び出して、あなたの日常の横にそっと置いておくものです。
         </p>
         <img class="hero-duo" src="duo.webp" alt="手を振るミニふじくんと、むせちゃん" width="1920" height="1280" />
-        <div class="bubbles">
-          <div class="bubble host">
-            <div class="who">
-              <img loading="lazy" src="fujikun.jpg" alt="" width="84" height="84" />
-              <div><span class="name">ミニふじくん</span><br /><span class="role">コンシェルジュ／この家の仕切り役</span></div>
-            </div>
-            <p><span class="sline">ようこそ、SIDE-Uへ！</span><span class="sline">この家はぼくが仕切ります。</span><span class="sline">ゆるっと、でも心をこめて。</span><span class="sline">気軽に寄っていってね。</span></p>
-          </div>
-          <div class="bubble assist">
-            <div class="who">
-              <img loading="lazy" src="musechan.jpg" alt="" width="84" height="84" />
-              <div><span class="name">むせちゃん</span><br /><span class="role">アシスタント</span></div>
-            </div>
-            <p><span class="sline">アシストはまかせて。</span><span class="sline">2階のお部屋で、つぶやきを更新しています。</span><span class="sline">新しいお知らせも、わかりやすくお届けしますね。</span></p>
-          </div>
-        </div>
       </div>
     </header>
 
@@ -910,7 +904,11 @@
           </div>
           <h2>SIDE-Uの家</h2>
         </div>
-        <p class="sec-sub">SIDE-Uは、ひとつの「家」の形をしています。気になるお部屋をタップすると、その場所へご案内します。</p>
+        <p class="sec-sub">SIDE-Uは、ひとつの「家」の形をしています。<br />気になるお部屋は「直行」でそのまま入れて、「案内」でくわしい説明が見られます。</p>
+        <div class="hosts-mini" style="display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:6px auto 22px;text-align:center">
+          <div><img loading="lazy" src="fujikun.jpg" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:50%;object-fit:cover" /><div style="font-weight:800;margin-top:6px">ミニふじくん</div><div style="font-size:.82rem;color:var(--ink-soft)">コンシェルジュ／この家の仕切り役</div></div>
+          <div><img loading="lazy" src="musechan.jpg" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:50%;object-fit:cover" /><div style="font-weight:800;margin-top:6px">むせちゃん</div><div style="font-size:.82rem;color:var(--ink-soft)">アシスタント</div></div>
+        </div>
 
         <div class="house">
           <div class="h-sky" aria-hidden="true">
@@ -921,7 +919,7 @@
             <span class="h-cloud cl2"></span>
             <span class="h-cloud cl3"></span>
           </div>
-          <a class="h-roof2" href="#loft" aria-label="屋根裏ロフト：ポピュラー音楽のお部屋へ">
+          <div class="h-roof2">
             <span class="h-chimney" aria-hidden="true"><i class="puff p1"></i><i class="puff p2"></i></span>
             <span class="roof-back" aria-hidden="true"></span>
             <span class="roof-front" aria-hidden="true"></span>
@@ -932,37 +930,49 @@
             <span class="attic-card">
               <span class="h-tag">屋根裏ロフト</span>
               <span class="h-name">ポピュラー音楽</span>
+              <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/selfeel-pops/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-pops">案内 ↓</a></span>
             </span>
-          </a>
+          </div>
           <div class="h-walls">
             <div class="h-floor">
-              <a class="h-room c-teal" href="#room-hot">
+              <div class="h-room c-teal">
                 <span class="h-tag">3F 寝室1</span>
                 <span class="h-name">ほっとスイッチ</span>
-              </a>
-              <a class="h-room c-coral" href="#room-healing">
+                <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/hot-switch/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-hot">案内 ↓</a></span>
+              </div>
+              <div class="h-room c-coral">
                 <span class="h-tag">3F 寝室2</span>
                 <span class="h-name">ヒーリング音楽</span>
-              </a>
+                <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/selfeel-music/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-healing">案内 ↓</a></span>
+              </div>
             </div>
             <div class="h-floor">
-              <a class="h-room c-grape" href="#room-uranai">
+              <div class="h-room c-grape">
                 <span class="h-tag">2F</span>
                 <span class="h-name">ミニふじくんの部屋</span>
                 <span class="h-sub">占い</span>
-              </a>
-              <a class="h-room c-pink" href="#room-tsubuyaki">
-                <span class="h-tag">2F</span>
-                <span class="h-name">むせちゃんの部屋</span>
-                <span class="h-sub">つぶやき</span>
-              </a>
+                <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/uranai-10/index.html/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-uranai">案内 ↓</a></span>
+              </div>
+              <div class="h-room c-pink">
+                <span class="h-tag">2F むせちゃんの部屋</span>
+                <span class="h-name">ライブラリー</span>
+                <span class="h-sub">むせちゃんが改装作業中</span>
+                <span class="h-links"><a class="h-link guide-link" href="#room-library">案内 ↓</a></span>
+              </div>
             </div>
             <div class="h-floor">
-              <a class="h-room c-living wide" href="#floor1">
+              <div class="h-room c-entrance">
                 <span class="h-tag">1F</span>
-                <span class="h-name">リビングルーム</span>
-                <span class="h-sub">ミニブログ</span>
-              </a>
+                <span class="h-name">エントランス</span>
+                <span class="h-sub">スタンプ・宝探し受付</span>
+                <span class="h-links"><a class="h-link direct" href="#game-guide">直行 →</a><a class="h-link guide-link" href="#room-entrance">案内 ↓</a></span>
+              </div>
+              <div class="h-room c-living">
+                <span class="h-tag">1F</span>
+                <span class="h-name">ラウンジ</span>
+                <span class="h-sub">ご感想・サロンから・ご質問</span>
+                <span class="h-links"><a class="h-link direct" href="lounge.html">直行 →</a><a class="h-link guide-link" href="#room-lounge">案内 ↓</a></span>
+              </div>
             </div>
           </div>
           <div class="h-ground">
@@ -972,14 +982,15 @@
             <span class="h-flower f2" aria-hidden="true"></span>
             <span class="h-flower f3" aria-hidden="true"></span>
             <span class="h-flower f4" aria-hidden="true"></span>
-            <a class="h-garden2" href="#garden">
+            <div class="h-garden2">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15c-4 0-7-2.8-7-7 4 0 7 2.8 7 7z"/><path d="M12 11c0-4 2.8-7 7-7 0 4.2-3 7-7 7z"/><circle cx="12" cy="8" r="2.4" fill="currentColor" stroke="none"/></svg>
             <span>
               <span class="h-tag">庭</span>
               <span class="h-name">ガーデン <span class="h-sub">― セルフラワー</span></span>
             </span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15c-4 0-7-2.8-7-7 4 0 7 2.8 7 7z"/><path d="M12 11c0-4 2.8-7 7-7 0 4.2-3 7-7 7z"/><circle cx="12" cy="8" r="2.4" fill="currentColor" stroke="none"/></svg>
-            </a>
+            <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/selflower-05.5/index.html/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-garden">案内 ↓</a></span>
+            </div>
           </div>
           <div class="h-fx" aria-hidden="true"></div>
         </div>
@@ -1156,9 +1167,9 @@
               open: ["理由がなくても、不安な日はあるよね。", "うんうん、なんとなく落ち着かないんだね。", "不安な気持ち、置いていっていいんだよ。", "そっか、心がそわそわしているんだね。", "無理に消そうとしなくて大丈夫だよ。", "よく来てくれたね。ぼくたちはここにいるよ。"],
               body: ["自然の音を小さく流してみてね。", "温かいものを飲んで、ほっと一息どうぞ。", "深呼吸で、ゆっくり吐くほうを長くしてみてね。", "今夜は、安心できる音に包まれてね。", "不安な日も、ひとりじゃないからね。"],
               card: ["不安な日も、ひとりじゃないよ。", "心配な気持ちも、大切なあなたの一部。", "ゆっくり呼吸して、今に戻ってきてね。", "安心は、小さなところから育つよ。", "ぼくたちは、いつもあなたの横にいるよ。", "今日を過ごせたこと、それで十分だよ。"] },
-            { name: "誰かと話したい", color: "#ef8fb5", roomLabel: "つぶやきのお部屋へ", roomUrl: "#floor2",
+            { name: "誰かと話したい", color: "#ef8fb5", roomLabel: "ラウンジへ", roomUrl: "lounge.html",
               open: ["ここにいるよ。話したい気持ち、大切だね。", "うんうん、誰かとつながりたい日だね。", "よく来てくれたね。ひとりじゃないよ。", "話したいときは、ここに寄ってね。", "その気持ち、ちゃんと受け取ったよ。", "ぼくとむせちゃんが、そばにいるよ。"],
-              body: ["つぶやきのお部屋で、ふたりの日常をのぞいてみてね。", "小さな言葉でも、心は温かくなるよ。", "今日の出来事、そっと置いていってね。", "つながりは、小さな挨拶から始まるよ。", "いつでも、ここで待っているからね。"],
+              body: ["1階のラウンジで、ご感想やご質問、サロンからのおしゃべりをのぞいてみてね。", "小さな言葉でも、心は温かくなるよ。", "今日の出来事、そっと置いていってね。", "つながりは、小さな挨拶から始まるよ。", "いつでも、ここで待っているからね。"],
               card: ["話したい気持ち、大切にしてね。", "ひとりじゃないよ。ここにいるよ。", "小さな言葉が、心を温めるよ。", "つながりは、挨拶から始まるね。", "あなたの声、ちゃんと届いているよ。", "いつでも寄っていってね。"] }
           ];
 
@@ -1428,8 +1439,11 @@
         })();
         </script>
 
-        <p class="house-note">この下に、各お部屋のくわしい案内が続いています。<br />上から順に、のぞいていってください。</p>
+        <p class="house-note">お部屋の詳しい案内は、下記をご覧ください。</p>
+        <button class="room-guide-toggle" id="roomGuideToggle" type="button" aria-expanded="false" aria-controls="roomGuide">お部屋の詳しい案内を見る ▼</button>
       </section>
+
+      <div id="roomGuide" hidden>
 
 
 
@@ -1468,14 +1482,6 @@
                 <span><span class="kind">ショーケースアルバム ／ 全30曲</span><h4>THE GRAND SHOWCASE</h4></span>
               </span>
               <p><span class="sline">4組のアーティストが勢ぞろいした、ショーケースアルバム。</span><span class="sline">各グループの代表曲がぎゅっと詰まっています。</span><span class="sline">まずはここから聴くのがおすすめです。</span></p>
-              <span class="go">聴いてみる →</span>
-            </a>
-            <a class="pick p2" href="https://selfeelshinjuku.github.io/selfeel-pops/#pick" target="_blank" rel="noopener">
-              <span class="pick-top">
-                <img loading="lazy" class="thumb" src="jacket-christmas.jpg" alt="Christmas Magic のジャケット" width="116" height="116" />
-                <span><span class="kind">アルバム ／ 全10曲</span><h4>Christmas Magic</h4></span>
-              </span>
-              <p><span class="sline">SF STELLAR MIRAGEのクリスマスアルバム。</span><span class="sline">キラキラしたシンセとコーラスで、お部屋が一気にクリスマスの空気になります。</span><span class="sline">今の季節の筆頭おすすめです。</span></p>
               <span class="go">聴いてみる →</span>
             </a>
           </div>
@@ -1577,13 +1583,76 @@
           </div>
         </div>
 
+        <div class="room-block" id="room-library">
+          <div class="room-head">
+            <img loading="lazy" src="musechan.jpg" alt="" width="108" height="108" style="width:54px; height:54px; border-radius:50%; object-fit:cover; flex:none;" />
+            <h3><span class="where">2F ／ むせちゃん（アシスタント）の部屋</span>ライブラリー（改装中）</h3>
+          </div>
+          <p>
+            むせちゃんが改装作業中です。
+          </p>
+          <p>
+            健康・美容の豆知識や、ちょっとしたお知らせを、<br />
+            読みものとして置いていくお部屋になる予定です。
+          </p>
+          <p>
+            これまでの「つぶやき」は、1階ラウンジの「サロンから」へお引越ししました。<br />
+            開くまでの間、楽しみに待っていてくださいね。
+          </p>
+        </div>
+      </section>
+
+      <!-- ======= 1F: ENTRANCE & LOUNGE ======= -->
+      <section id="floor1">
+        <div class="sec-head">
+          <div class="floor-no ic-coral" aria-hidden="true">1F</div>
+          <h2>エントランスとラウンジ</h2>
+        </div>
+        <p class="sec-sub">家の入口と、みんなが集まる場所。受付と、おしゃべりのお部屋です。</p>
+
+        <div class="room-block" id="room-entrance">
+          <div class="room-head">
+            <div class="icon ic-sunny" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+            </div>
+            <h3><span class="where">1F エントランス</span>スタンプ・宝探し受付</h3>
+          </div>
+          <p>
+            ここは、訪問スタンプと宝探しの受付です。
+          </p>
+          <p>
+            来るたびにスタンプを押したり、<br />
+            お部屋に隠れた宝を探したりできます。
+          </p>
+          <a class="go-btn gb-sunny" href="#game-guide">受付へ →</a>
+        </div>
+
+        <div class="room-block" id="room-lounge">
+          <div class="room-head">
+            <div class="icon ic-coral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <h3><span class="where">1F ラウンジ</span>ご感想・サロンから・ご質問</h3>
+          </div>
+          <p>
+            お客様のご感想やご質問と、<br />
+            藤永・ミニふじくん・むせちゃんの「サロンから」が集まるお部屋です。
+          </p>
+          <p>
+            これまでの「つぶやき」と藤永のミニブログも、<br />
+            こちらにまとめていきます。
+          </p>
+          <!-- ラウンジ本体は別ページ lounge.html（同リポジトリ、未作成） -->
+          <a class="go-btn gb-coral" href="lounge.html">ラウンジへ →</a>
+        </div>
+
         <div class="room-block" id="room-tsubuyaki">
           <div class="room-head">
             <img loading="lazy" src="musechan.jpg" alt="" width="108" height="108" style="width:54px; height:54px; border-radius:50%; object-fit:cover; flex:none;" />
-            <h3><span class="where">2F ／ むせちゃん（アシスタント）の部屋</span>つぶやき</h3>
+            <h3><span class="where">1F ラウンジ ／ サロンから</span>つぶやき</h3>
           </div>
           <p>
-            ミニふじくんと、むせちゃんの短いおしゃべり。<br />
+            ミニふじくんと、むせちゃんの短いおしゃべりは、ラウンジの「サロンから」に集まります。<br />
             新しい順に並んでいます。
           </p>
 
@@ -1655,22 +1724,13 @@
             </article>
           </div>
         </div>
-      </section>
-
-      <!-- ======= 1F: LIVING ROOM ======= -->
-      <section id="floor1">
-        <div class="sec-head">
-          <div class="floor-no ic-coral" aria-hidden="true">1F</div>
-          <h2>リビングルーム</h2>
-        </div>
-        <p class="sec-sub">みんなが集まる、家の真ん中。藤永のミニブログと、この場所のことを置いています。</p>
 
         <div class="room-block" id="room-living">
           <div class="room-head">
             <div class="icon ic-coral" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg>
             </div>
-            <h3><span class="where">1F リビングルーム</span>この場所について</h3>
+            <h3><span class="where">1F ラウンジ</span>この場所について</h3>
           </div>
           <p>
             SIDE-Uは、サロンのお知らせ欄ではありません。
@@ -1718,7 +1778,7 @@
                 <span class="m-name">むせちゃん</span><span class="m-role">アシスタント</span>
                 <p>
                   ミニふじくんの相棒です。<br />
-                  つぶやき担当で、家のあれこれをゆるくお届けします。
+                  2階のライブラリーを改装中で、ラウンジの「サロンから」も担当します。
                 </p>
               </div>
               <div class="mascot m3">
@@ -1808,7 +1868,9 @@
         </div>
       </section>
 
-      <!-- ======= GAME GUIDE ======= -->
+      </div><!-- /#roomGuide -->
+
+      <!-- ======= GAME GUIDE（1Fエントランス受付） ======= -->
       <section id="game-guide">
         <div class="sec-head">
           <div class="floor-no ic-sunny" aria-hidden="true">遊</div>
@@ -1840,27 +1902,6 @@
           <p>クーポンの画面をスクリーンショットして、<br />次回のサロン利用時にお見せください。</p>
           <p>有効期限は、発行から2か月です。</p>
           <p>集めた宝も1ヶ月で、煙になって消えちゃうよ〜<br />早くコンプリートして、割引クーポンをGETしてね！</p>
-          <a class="guide-go" href="#treasure">宝コレクションを見る →</a>
-        </div>
-        <div class="guide-detail" id="guideDetailStamp" hidden>
-          <h3>🌸 訪問スタンプカード 🌸</h3>
-          <p>SIDE-Uに来てくれた日に、<br />スタンプを押してください。</p>
-          <p>スタンプは、毎日押せます。</p>
-          <p>ミニふじくんの顔が、<br />ひとつずつ増えていきます。</p>
-          <p>10個たまると、<br />一輪の花が咲き誇ります🌸</p>
-          <p class="guide-prize">その特典は、500円クーポンです。</p>
-          <p>クーポンの画面をスクリーンショットして、<br />次回のサロン利用時にお見せください。</p>
-          <p>有効期限は、発行から2か月です。</p>
-          <a class="guide-go" href="#stampCard">スタンプカードへ →</a>
-        </div>
-      </section>
-
-      <section id="treasure">
-        <div class="sec-head">
-          <div class="floor-no ic-sunny" aria-hidden="true">宝</div>
-          <h2>コレクションとスタンプカード</h2>
-        </div>
-        <p class="sec-sub">毎日、3つのお部屋に宝がひとつずつ隠れています。</p>
         <div class="treasure-card">
           <h3>今月の宝コレクション</h3>
           <p>宝は、1日3つまで集められます。</p>
@@ -1871,6 +1912,16 @@
           <div class="treasure-grid" id="treasureGrid"></div>
           <div id="treasureCoupon"></div>
         </div>
+        </div>
+        <div class="guide-detail" id="guideDetailStamp" hidden>
+          <h3>🌸 訪問スタンプカード 🌸</h3>
+          <p>SIDE-Uに来てくれた日に、<br />スタンプを押してください。</p>
+          <p>スタンプは、毎日押せます。</p>
+          <p>ミニふじくんの顔が、<br />ひとつずつ増えていきます。</p>
+          <p>10個たまると、<br />一輪の花が咲き誇ります🌸</p>
+          <p class="guide-prize">その特典は、500円クーポンです。</p>
+          <p>クーポンの画面をスクリーンショットして、<br />次回のサロン利用時にお見せください。</p>
+          <p>有効期限は、発行から2か月です。</p>
         <div class="treasure-card" id="stampCard">
           <h3>訪問スタンプカード</h3>
           <p>来てくれた日に、スタンプを押してください。</p>
@@ -1880,7 +1931,9 @@
           <button class="stamp-btn" id="stampBtn" type="button">スタンプを押す</button>
           <div id="stampCoupon"></div>
         </div>
+        </div>
       </section>
+
     </main>
 
 
@@ -2339,7 +2392,7 @@ document.addEventListener("keydown", function (e) {
     <script>
     (function(){
       var TREASURES=[["⭐","星"],["🌸","花"],["🔮","水晶"],["🎵","オルゴール"],["🐦","青い鳥"],["💎","宝石"],["🍀","四つ葉"],["🔔","鈴"]];
-      var ROOMS=["room-pops","room-hot","room-healing","room-uranai","room-tsubuyaki","room-living","room-garden"];
+      var ROOMS=["room-pops","room-hot","room-healing","room-uranai","room-library","room-lounge","room-garden"];
       var COUPON_LABEL="施術コース500円割引クーポン"; /* 金額が決まったらここを差し替え */
       var GOAL=30, PER_DAY=3;
       function pad(n){return (n<10?"0":"")+n}
@@ -2458,7 +2511,44 @@ document.addEventListener("keydown", function (e) {
         overlay.classList.remove("open");
         document.body.style.overflow="";
       }
-      document.getElementById("guideModalClose").addEventListener("click",closeModal);
+      var roomGuide=document.getElementById("roomGuide");
+      var roomGuideToggle=document.getElementById("roomGuideToggle");
+      function openRoomGuide(){
+        if(!roomGuide||!roomGuide.hidden)return;
+        roomGuide.hidden=false;
+        if(roomGuideToggle){
+          roomGuideToggle.setAttribute("aria-expanded","true");
+          roomGuideToggle.textContent="お部屋の詳しい案内をとじる ▲";
+        }
+      }
+      function closeRoomGuide(){
+        if(!roomGuide||roomGuide.hidden)return;
+        roomGuide.hidden=true;
+        if(roomGuideToggle){
+          roomGuideToggle.setAttribute("aria-expanded","false");
+          roomGuideToggle.textContent="お部屋の詳しい案内を見る ▼";
+        }
+      }
+      if(roomGuideToggle)roomGuideToggle.addEventListener("click",function(){
+        if(roomGuide.hidden){openRoomGuide();roomGuide.scrollIntoView({behavior:"smooth",block:"start"});}
+        else closeRoomGuide();
+      });
+      document.querySelectorAll(".guide-link").forEach(function(link){
+        link.addEventListener("click",function(ev){
+          var id=(link.getAttribute("href")||"").slice(1);
+          var target=id&&document.getElementById(id);
+          if(!target)return;
+          ev.preventDefault();
+          openRoomGuide();
+          target.scrollIntoView({behavior:"smooth",block:"start"});
+          try{history.replaceState(null,"","#"+id);}catch(e){}
+        });
+      });
+      if(location.hash){
+        var hashTarget=document.getElementById(location.hash.slice(1));
+        if(hashTarget&&roomGuide&&roomGuide.contains(hashTarget))openRoomGuide();
+      }
+      document.getElementById("guideModalClose").addEventListener("click",function(){closeModal();openRoomGuide();});
       document.getElementById("guideModalCloseX").addEventListener("click",closeModal);
       check.addEventListener("change",saveHide);
       overlay.addEventListener("click",function(e){if(e.target===overlay)closeModal()});
