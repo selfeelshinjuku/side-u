@@ -229,7 +229,7 @@
 
       <label class="field">
         <span>携帯番号<span class="req">必須・非公開</span></span>
-        <input type="tel" id="f-phone" placeholder="例：090-0000-0000" required autocomplete="tel" inputmode="tel">
+        <input type="tel" id="f-phone" placeholder="例：090-0000-0000" required autocomplete="tel" inputmode="tel" maxlength="13">
         <p class="field-note">
           安心して読める場所にするために、携帯番号の入力をお願いしています。<br>
           荒らしや不快な書き込みを防ぐためと、必要な場合のご連絡のために使います。<br>
@@ -712,6 +712,28 @@
   }
   document.getElementById('popup-close').addEventListener('click', function() {
     document.getElementById('popup-bg').classList.remove('show');
+  });
+
+  // 携帯番号の自動ハイフン（090-1234-5678 の形。数字のみ・11桁まで）
+  function formatPhone(digits) {
+    digits = digits.replace(/[^0-9]/g, '').slice(0, 11);
+    if (digits.length <= 3) return digits;
+    if (digits.length <= 7) return digits.slice(0, 3) + '-' + digits.slice(3);
+    return digits.slice(0, 3) + '-' + digits.slice(3, 7) + '-' + digits.slice(7);
+  }
+  document.getElementById('f-phone').addEventListener('input', function() {
+    var caret = this.selectionStart == null ? this.value.length : this.selectionStart;
+    var digitsBeforeCaret = this.value.slice(0, caret).replace(/[^0-9]/g, '').length;
+    var formatted = formatPhone(this.value);
+    if (formatted === this.value) return;
+    this.value = formatted;
+    // カーソルを、入力前と同じ桁数の位置へ戻す（途中入力・削除でもずれない）
+    var pos = 0, seen = 0;
+    while (pos < formatted.length && seen < digitsBeforeCaret) {
+      if (/[0-9]/.test(formatted.charAt(pos))) seen++;
+      pos++;
+    }
+    try { this.setSelectionRange(pos, pos); } catch (e) {}
   });
 
   // 回答用メールアドレスのチェック（オフレコ・任意。Gmailは不可）
