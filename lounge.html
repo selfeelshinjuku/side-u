@@ -3,19 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
 <title>セルフィールラウンジ 〜ご感想・サロンから・ご質問〜 | SIDE-U</title>
 <meta name="description" content="セルフィール新宿のラウンジ。施術のご感想、サロンからのお知らせとおしゃべり、予約についてのご質問の場所です。">
 <link rel="canonical" href="https://selfeelshinjuku.github.io/side-u/lounge.html">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
   body {
     font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
     background: #fdf6ec;
     color: #4a3428;
     line-height: 1.9;
     font-size: 17px;
+    overflow-x: hidden;
+    overflow-x: clip;
   }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px; }
+  img { max-width: 100%; }
+  .mode-btn, .tab, .radio-card, .guide-row > div { min-width: 0; }
+  .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 24px 18px 64px; }
   header { text-align: center; padding: 28px 0 8px; }
   .logo-mark {
     display: inline-flex; align-items: center; justify-content: center;
@@ -95,7 +106,7 @@
   }
   .field-note { font-size: 14px; color: #8a6a55; margin-top: 8px; line-height: 1.8; }
   select, input[type="text"], input[type="tel"], input[type="email"], textarea {
-    width: 100%; font-family: inherit; font-size: 16px; color: #4a3428;
+    width: 100%; max-width: 100%; font-family: inherit; font-size: 16px; color: #4a3428;
     background: #fdf6ec; border: 1px solid #e0cbb2; border-radius: 10px;
     padding: 12px 14px;
   }
