@@ -316,7 +316,7 @@
           <span class="post-name">はる<span class="badge badge-off">オフレコ</span></span>
           <span class="post-date">2026年12月26日 9:34</span>
         </div>
-        <p class="hidden-note">オフレコのご相談です。本文は公開されません。</p>
+        <p class="hidden-note">オフレコのご感想です。本文は公開されません。</p>
       </article>
 
       <article class="post">
@@ -552,7 +552,7 @@
           <span class="post-name">そら<span class="badge badge-off">オフレコ</span></span>
           <span class="post-date">2026年12月25日 23:22</span>
         </div>
-        <p class="hidden-note">オフレコのご相談です。本文は公開されません。</p>
+        <p class="hidden-note">オフレコのご質問です。本文は公開されません。</p>
       </article>
 
 
@@ -680,7 +680,9 @@
         if (p.badge === '承認待ち') {
           html += '<p class="hidden-note">内容は確認中です。確認が終わると、ここに掲載されます。</p>';
         } else if (p.badge === 'オフレコ') {
-          html += '<p class="hidden-note">オフレコのご相談です。本文は公開されません。</p>';
+          var offWord = p.category === 'ご感想' ? 'ご感想'
+            : (p.category === 'ご質問' ? 'ご質問' : 'ご相談');
+          html += '<p class="hidden-note">オフレコの' + offWord + 'です。本文は公開されません。</p>';
         } else {
           html += '<p>' + nl2br(p.body) + '</p>';
           if (p.reply) {
