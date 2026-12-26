@@ -220,6 +220,7 @@
         display: grid; place-items: center;
         font-weight: 900; font-size: 1.3rem; letter-spacing: 0.04em;
       }
+      .floor-no-wide { height: 56px; padding: 0 18px; border-radius: 999px; font-size: 1.02rem; letter-spacing: 0.02em; white-space: nowrap; }
       .sec-head h2 { font-size: clamp(1.4rem, 4.4vw, 1.85rem); font-weight: 900; margin: 0; letter-spacing: 0.03em; }
       .sec-sub { color: var(--ink-soft); font-weight: 500; margin: 0 0 42px; }
 
@@ -904,100 +905,9 @@
           </div>
           <h2>SIDE-Uの家</h2>
         </div>
-        <p class="sec-sub">SIDE-Uは、ひとつの「家」の形をしています。<br />気になるお部屋は「直行」でそのまま入れて、「案内」でくわしい説明が見られます。</p>
-        <div class="hosts-mini" style="display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:6px auto 22px;text-align:center">
-          <div><img loading="lazy" src="fujikun.jpg" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:50%;object-fit:cover" /><div style="font-weight:800;margin-top:6px">ミニふじくん</div><div style="font-size:.82rem;color:var(--ink-soft)">コンシェルジュ／この家の仕切り役</div></div>
-          <div><img loading="lazy" src="musechan.jpg" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:50%;object-fit:cover" /><div style="font-weight:800;margin-top:6px">むせちゃん</div><div style="font-size:.82rem;color:var(--ink-soft)">アシスタント</div></div>
-        </div>
-
-        <div class="house">
-          <div class="h-sky" aria-hidden="true">
-            <span class="h-sun"></span>
-            <span class="h-moon"></span>
-            <span class="h-stars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <span class="h-cloud cl1"></span>
-            <span class="h-cloud cl2"></span>
-            <span class="h-cloud cl3"></span>
-          </div>
-          <div class="h-roof2">
-            <span class="h-chimney" aria-hidden="true"><i class="puff p1"></i><i class="puff p2"></i></span>
-            <span class="roof-back" aria-hidden="true"></span>
-            <span class="roof-front" aria-hidden="true"></span>
-            <span class="h-dormer" aria-hidden="true"></span>
-            <span class="spark s1" aria-hidden="true"></span>
-            <span class="spark s2" aria-hidden="true"></span>
-            <span class="h-lights" aria-hidden="true"></span>
-            <span class="attic-card">
-              <span class="h-tag">屋根裏ロフト</span>
-              <span class="h-name">ポピュラー音楽</span>
-              <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/selfeel-pops/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-pops">案内 ↓</a></span>
-            </span>
-          </div>
-          <div class="h-walls">
-            <div class="h-floor">
-              <div class="h-room c-teal">
-                <span class="h-tag">3F 寝室1</span>
-                <span class="h-name">ほっとスイッチ</span>
-                <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/hot-switch/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-hot">案内 ↓</a></span>
-              </div>
-              <div class="h-room c-coral">
-                <span class="h-tag">3F 寝室2</span>
-                <span class="h-name">ヒーリング音楽</span>
-                <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/selfeel-music/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-healing">案内 ↓</a></span>
-              </div>
-            </div>
-            <div class="h-floor">
-              <div class="h-room c-grape">
-                <span class="h-tag">2F</span>
-                <span class="h-name">ミニふじくんの部屋</span>
-                <span class="h-sub">占い</span>
-                <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/uranai-10/index.html/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-uranai">案内 ↓</a></span>
-              </div>
-              <div class="h-room c-pink">
-                <span class="h-tag">2F むせちゃんの部屋</span>
-                <span class="h-name">ライブラリー</span>
-                <span class="h-sub">むせちゃんが改装作業中</span>
-                <span class="h-links"><a class="h-link guide-link" href="#room-library">案内 ↓</a></span>
-              </div>
-            </div>
-            <div class="h-floor">
-              <div class="h-room c-entrance">
-                <span class="h-tag">1F</span>
-                <span class="h-name">エントランス</span>
-                <span class="h-sub">スタンプ・宝探し受付</span>
-                <span class="h-links"><a class="h-link direct" href="#game-guide">直行 →</a><a class="h-link guide-link" href="#room-entrance">案内 ↓</a></span>
-              </div>
-              <div class="h-room c-living">
-                <span class="h-tag">1F</span>
-                <span class="h-name">ラウンジ</span>
-                <span class="h-sub">ご感想・サロンから・ご質問</span>
-                <span class="h-links"><a class="h-link direct" href="lounge.html">直行 →</a><a class="h-link guide-link" href="#room-lounge">案内 ↓</a></span>
-              </div>
-            </div>
-          </div>
-          <div class="h-ground">
-            <span class="h-tree t1" aria-hidden="true"></span>
-            <span class="h-tree t2" aria-hidden="true"></span>
-            <span class="h-flower f1" aria-hidden="true"></span>
-            <span class="h-flower f2" aria-hidden="true"></span>
-            <span class="h-flower f3" aria-hidden="true"></span>
-            <span class="h-flower f4" aria-hidden="true"></span>
-            <div class="h-garden2">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15c-4 0-7-2.8-7-7 4 0 7 2.8 7 7z"/><path d="M12 11c0-4 2.8-7 7-7 0 4.2-3 7-7 7z"/><circle cx="12" cy="8" r="2.4" fill="currentColor" stroke="none"/></svg>
-            <span>
-              <span class="h-tag">庭</span>
-              <span class="h-name">ガーデン <span class="h-sub">― セルフラワー</span></span>
-            </span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15c-4 0-7-2.8-7-7 4 0 7 2.8 7 7z"/><path d="M12 11c0-4 2.8-7 7-7 0 4.2-3 7-7 7z"/><circle cx="12" cy="8" r="2.4" fill="currentColor" stroke="none"/></svg>
-            <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/selflower-05.5/index.html/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-garden">案内 ↓</a></span>
-            </div>
-          </div>
-          <div class="h-fx" aria-hidden="true"></div>
-        </div>
-
         <!-- ======= 玄関チェックイン ======= -->
         <style>
-          .ck-card{margin:34px auto 6px;max-width:640px;background:linear-gradient(165deg,var(--sunny-soft),var(--surface) 55%,var(--leaf-soft));border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px 24px;text-align:center}
+          .ck-card{margin:10px auto 36px;max-width:640px;background:linear-gradient(165deg,var(--sunny-soft),var(--surface) 55%,var(--leaf-soft));border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px 24px;text-align:center}
           .ck-card.ck-folded{padding:14px 18px}
           .ck-head{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
           .ck-faces{display:flex}
@@ -1280,7 +1190,7 @@
             $("ckMain").classList.add("ck-hidden");
             $("ckReopen").classList.remove("ck-hidden");
             card.classList.add("ck-folded");
-            var target = document.getElementById("loft");
+            var target = document.getElementById("houseMap");
             if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
           }
           $("ckNo").addEventListener("click", fold);
@@ -1438,6 +1348,94 @@
           window.sideuCheckin = { state: function () { return state; }, stageOf: stageOf, moods: MOODS };
         })();
         </script>
+
+        <p class="sec-sub">SIDE-Uは、ひとつの「家」の形をしています。<br />気になるお部屋は「直行」でそのまま入れて、「案内」でくわしい説明が見られます。</p>
+
+        <div class="house" id="houseMap">
+          <div class="h-sky" aria-hidden="true">
+            <span class="h-sun"></span>
+            <span class="h-moon"></span>
+            <span class="h-stars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="h-cloud cl1"></span>
+            <span class="h-cloud cl2"></span>
+            <span class="h-cloud cl3"></span>
+          </div>
+          <div class="h-roof2">
+            <span class="h-chimney" aria-hidden="true"><i class="puff p1"></i><i class="puff p2"></i></span>
+            <span class="roof-back" aria-hidden="true"></span>
+            <span class="roof-front" aria-hidden="true"></span>
+            <span class="h-dormer" aria-hidden="true"></span>
+            <span class="spark s1" aria-hidden="true"></span>
+            <span class="spark s2" aria-hidden="true"></span>
+            <span class="h-lights" aria-hidden="true"></span>
+            <span class="attic-card">
+              <span class="h-tag">屋根裏ロフト</span>
+              <span class="h-name">ポピュラー音楽</span>
+              <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/selfeel-pops/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-pops">案内 ↓</a></span>
+            </span>
+          </div>
+          <div class="h-walls">
+            <div class="h-floor">
+              <div class="h-room c-teal">
+                <span class="h-tag">3F 寝室1</span>
+                <span class="h-name">ほっとスイッチ</span>
+                <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/hot-switch/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-hot">案内 ↓</a></span>
+              </div>
+              <div class="h-room c-coral">
+                <span class="h-tag">3F 寝室2</span>
+                <span class="h-name">ヒーリング音楽</span>
+                <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/selfeel-music/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-healing">案内 ↓</a></span>
+              </div>
+            </div>
+            <div class="h-floor">
+              <div class="h-room c-grape">
+                <span class="h-tag">2F</span>
+                <span class="h-name">ミニふじくんの部屋</span>
+                <span class="h-sub">占い</span>
+                <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/uranai-10/index.html/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-uranai">案内 ↓</a></span>
+              </div>
+              <div class="h-room c-pink">
+                <span class="h-tag">2F むせちゃんの部屋</span>
+                <span class="h-name">ライブラリー</span>
+                <span class="h-sub">むせちゃんが改装作業中</span>
+                <span class="h-links"><a class="h-link guide-link" href="#room-library">案内 ↓</a></span>
+              </div>
+            </div>
+            <div class="h-floor">
+              <div class="h-room c-entrance">
+                <span class="h-tag">1F</span>
+                <span class="h-name">エントランス</span>
+                <span class="h-sub">スタンプ・宝探し受付</span>
+                <span class="h-links"><a class="h-link direct" href="#game-guide">直行 →</a><a class="h-link guide-link" href="#room-entrance">案内 ↓</a></span>
+              </div>
+              <div class="h-room c-living">
+                <span class="h-tag">1F</span>
+                <span class="h-name">ラウンジ</span>
+                <span class="h-sub">ご感想・サロンから・ご質問</span>
+                <span class="h-links"><a class="h-link direct" href="lounge.html">直行 →</a><a class="h-link guide-link" href="#room-lounge">案内 ↓</a></span>
+              </div>
+            </div>
+          </div>
+          <div class="h-ground">
+            <span class="h-tree t1" aria-hidden="true"></span>
+            <span class="h-tree t2" aria-hidden="true"></span>
+            <span class="h-flower f1" aria-hidden="true"></span>
+            <span class="h-flower f2" aria-hidden="true"></span>
+            <span class="h-flower f3" aria-hidden="true"></span>
+            <span class="h-flower f4" aria-hidden="true"></span>
+            <div class="h-garden2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15c-4 0-7-2.8-7-7 4 0 7 2.8 7 7z"/><path d="M12 11c0-4 2.8-7 7-7 0 4.2-3 7-7 7z"/><circle cx="12" cy="8" r="2.4" fill="currentColor" stroke="none"/></svg>
+            <span>
+              <span class="h-tag">庭</span>
+              <span class="h-name">ガーデン <span class="h-sub">― セルフラワー</span></span>
+            </span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15c-4 0-7-2.8-7-7 4 0 7 2.8 7 7z"/><path d="M12 11c0-4 2.8-7 7-7 0 4.2-3 7-7 7z"/><circle cx="12" cy="8" r="2.4" fill="currentColor" stroke="none"/></svg>
+            <span class="h-links"><a class="h-link direct" href="https://selfeelshinjuku.github.io/selflower-05.5/index.html/" target="_blank" rel="noopener">直行 →</a><a class="h-link guide-link" href="#room-garden">案内 ↓</a></span>
+            </div>
+          </div>
+          <div class="h-fx" aria-hidden="true"></div>
+        </div>
+
 
         <p class="house-note">お部屋の詳しい案内は、下記をご覧ください。</p>
         <button class="room-guide-toggle" id="roomGuideToggle" type="button" aria-expanded="false" aria-controls="roomGuide">お部屋の詳しい案内を見る ▼</button>
@@ -1873,7 +1871,7 @@
       <!-- ======= GAME GUIDE（1Fエントランス受付） ======= -->
       <section id="game-guide">
         <div class="sec-head">
-          <div class="floor-no ic-sunny" aria-hidden="true">遊</div>
+          <div class="floor-no floor-no-wide ic-sunny" aria-hidden="true">エントランス</div>
           <h2>宝探しと、訪問スタンプ</h2>
         </div>
         <p class="sec-sub">SIDE-Uに来るたび、ちょっと楽しいことがあります。<br />気になる方をタップしてみてください。</p>
