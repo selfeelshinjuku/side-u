@@ -87,6 +87,11 @@
   .post-hidden { background: #fffaf2; border-style: dashed; }
   .hidden-note { color: #a98a72; font-size: 15px; }
   .post-cat { color: #a98a72; font-size: 13px; margin-top: 4px; }
+  .post-image { display: block; margin-top: 14px; }
+  .post-image img {
+    display: block; width: 100%; max-width: 100%; height: auto;
+    border-radius: 14px; border: 1px solid #ecdcc8;
+  }
   .replies { margin-top: 16px; border-left: 3px solid #f0c9a8; padding-left: 16px; }
   .reply { margin-top: 12px; }
   .reply:first-child { margin-top: 0; }
@@ -691,6 +696,16 @@
           html += '<p class="hidden-note">オフレコの' + offWord + 'です。本文は公開されません。</p>';
         } else {
           html += '<p>' + nl2br(p.body) + '</p>';
+          var imageUrls = [];
+          if (Array.isArray(p.images)) imageUrls = p.images;
+          else if (p.image) imageUrls = String(p.image).split(/[\r\n,、]+/);
+          imageUrls.forEach(function (u) {
+            u = String(u).trim();
+            if (/^https:\/\//i.test(u)) {
+              html += '<a class="post-image" href="' + esc(u) + '" target="_blank" rel="noopener">'
+                + '<img src="' + esc(u) + '" alt="" loading="lazy"></a>';
+            }
+          });
           if (p.reply) {
             html += '<div class="replies"><div class="reply">'
               + '<span class="reply-who">' + avatarHtml(p.replyWho) + esc(p.replyWho) + '</span>'
