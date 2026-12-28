@@ -87,6 +87,13 @@
   .post-hidden { background: #fffaf2; border-style: dashed; }
   .hidden-note { color: #a98a72; font-size: 15px; }
   .post-cat { color: #a98a72; font-size: 13px; margin-top: 4px; }
+  .post p, .reply p, .benefit p, .guide p {
+    overflow-wrap: anywhere; word-break: break-word;
+  }
+  a.body-link {
+    color: #c25e1e; text-decoration: underline;
+    overflow-wrap: anywhere; word-break: break-all;
+  }
   .post-image { display: block; margin-top: 14px; }
   .post-image img {
     display: block; width: 100%; max-width: 100%; height: auto;
@@ -173,7 +180,7 @@
   .popup-bg.show { display:flex; }
   .popup { background:#fffdf8; border:1px solid #f0c9a8; border-radius:20px; max-width:440px; width:100%;
     padding:30px 26px; text-align:center; max-height:90vh; overflow-y:auto; }
-  .popup .p-msg { white-space:pre-line; }
+  .popup .p-msg { white-space:pre-line; overflow-wrap:anywhere; word-break:break-word; }
   .popup .coupon-box { margin-top:18px; background:linear-gradient(135deg,#fff3e2,#fffdf8);
     border:2px dashed #d96c2c; border-radius:16px; padding:20px 16px; }
   .popup .coupon-amount { font-size:22px; font-weight:bold; color:#d96c2c; }
@@ -644,7 +651,59 @@
     return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;')
       .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-  function nl2br(t) { return esc(t).replace(/\n/g, '<br>'); }
+  // 本文中のURLをリンク化する（エスケープ済み文字列に対して行い、XSS対策を維持）
+  var URL_RE = /https?:\/\/(?:(?!&quot;|&lt;|&gt;)[^\s<>"'、。！？・「」『』【】（）])+/g;
+  function trimUrlTail(url) {
+    var tail = '';
+    while (/[.,!?;:\])}]$/.test(url)) {
+      tail = url.slice(-1) + tail;
+      url = url.slice(0, -1);
+    }
+    return [url, tail];
+  }
+  function linkifyEscaped(s) {
+    return s.replace(URL_RE, function(m) {
+      var parts = trimUrlTail(m);
+      return '<a class="body-link" href="' + parts[0] + '">' + parts[0] + '</a>' + parts[1];
+    });
+  }
+  function nl2br(t) { return linkifyEscaped(esc(t)).replace(/\n/g, '<br>'); }
+  // 静的初期投稿の本文もリンク化する（テキストノードだけを置き換えるので安全）
+  function linkifyStatic(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n) {
+        if (!/https?:\/\//.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentNode;
+        while (p && p !== root) {
+          if (p.tagName === 'A') return NodeFilter.FILTER_REJECT;
+          p = p.parentNode;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node) {
+      var text = node.nodeValue;
+      var frag = document.createDocumentFragment();
+      var last = 0, m;
+      URL_RE.lastIndex = 0;
+      while ((m = URL_RE.exec(text)) !== null) {
+        var parts = trimUrlTail(m[0]);
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var a = document.createElement('a');
+        a.className = 'body-link';
+        a.href = parts[0];
+        a.textContent = parts[0];
+        frag.appendChild(a);
+        if (parts[1]) frag.appendChild(document.createTextNode(parts[1]));
+        last = m.index + m[0].length;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  document.querySelectorAll('.post p, .guide p, .benefit p').forEach(linkifyStatic);
   function fmtDate(d) {
     var m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/);
     if (!m) return '';
